@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Cloud Architecture Learning Roadmap</title>
+
+<style>
+:root {
+    --primary: #4285f4;
+    --dark: #172337;
+    --bg: #f4f7fb;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #718096;
+    --border: #e3e9f1;
+    --green: #188038;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(120deg, #174ea6, #4285f4);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.progress-container {
+    background: #dfe6ef;
+    height: 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: var(--primary);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.category {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px #00000006;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    cursor: pointer;
+    background: white;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.category-header:hover {
+    background: #f8faff;
+}
+
+.category-content {
+    display: none;
+    padding: 15px 22px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.category.active .category-content {
+    display: block;
+}
+
+.topic {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.topic:last-child {
+    border-bottom: none;
+}
+
+.topic input {
+    margin-top: 6px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.topic label {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.topic input:checked + label {
+    text-decoration: line-through;
+    color: #89939f;
+}
+
+.category-count {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.arrow {
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .category-header {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Google Cloud Architecture & Engineering</h1>
+    <p>Complete Learning Roadmap | Cloud Architect | DevOps | SRE | AI</p>
+</header>
+
+<div class="container">
+
+    <div class="dashboard">
+
+        <div class="stat-card">
+            <h3>Total Topics</h3>
+            <p id="totalTopics">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Topics</h3>
+            <p id="completedTopics">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Overall Progress</h3>
+            <p id="percentage">0%</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="Search Google Cloud topics..."
+    >
+
+    <div class="actions">
+        <button onclick="expandAll()">Expand All</button>
+        <button onclick="collapseAll()">Collapse All</button>
+        <button onclick="resetProgress()">Reset Progress</button>
+    </div>
+
+    <div id="roadmap"></div>
+
+</div>
+
+<footer>
+    Google Cloud Architecture Learning Roadmap
+    <br>Learn | Practice | Build | Architect
+</footer>
+
+<script>
+
+const roadmap = {
+
+"Networking": [
+"VPC, Shared VPC, VPC Peering",
+"Cloud VPN (HA VPN), Dedicated Interconnect, Partner Interconnect",
+"Cloud NAT, Cloud Router, BGP routing",
+"Network Connectivity Center (NCC), hub-and-spoke topology",
+"Private Service Connect, Private Google Access, Serverless NEG",
+"Internal Load Balancers, External / Global Load Balancers, Cloud CDN",
+"Cloud DNS, hierarchical firewall policies"
+],
+
+"Compute & Application Modernization": [
+"Compute Engine, Managed Instance Groups (MIGs), Regional MIGs, autoscaling, Spot VMs, custom machine types, Committed Use Discounts (CUDs)",
+"GKE Standard, GKE Autopilot, node pools, multi-zone clusters, HPA, Cluster Autoscaler, readiness/liveness probes, Service Mesh",
+"Rolling updates, Blue-Green deployments, Canary deployments",
+"Cloud Run, Cloud Run Jobs, Cloud Run functions / Cloud Functions, App Engine, scale-to-zero, traffic splitting"
+],
+
+"IAM & Security": [
+"IAM roles (predefined vs. custom), IAM Conditions, least privilege, Google Groups access management",
+"Resource hierarchy (Organization, Folders, Projects), Organization Policies",
+"Service accounts, service account impersonation, Workload Identity, Workload Identity Federation",
+"Privileged Access Manager (PAM), Identity-Aware Proxy (IAP), Chrome Enterprise Premium, Context-Aware Access",
+"VPC Service Controls, Cloud Armor (WAF, DDoS, OWASP), Cloud Audit Logs",
+"Cloud KMS, CMEK vs. CSEK vs. Google-managed keys, Cloud HSM, key rotation, separation of duties",
+"Secret Manager, Public Access Prevention, software supply chain security, Sensitive Data Protection"
+],
+
+"Storage & Databases": [
+"Cloud Storage: Standard, Nearline, Coldline, Archive, lifecycle policies, Bucket Lock, retention policies, object versioning, multi-region buckets",
+"Persistent Disk, Filestore",
+"Cloud SQL (PostgreSQL, MySQL), High Availability, automatic failover, read replicas, PITR, backups",
+"AlloyDB, Cloud Spanner (global consistency, multi-region), Bigtable, Firestore, Memorystore (Redis)",
+"BigQuery (partitioned tables, clustering, authorized views, row-level security, policy tags, cost optimization)"
+],
+
+"Observability, SRE & Reliability": [
+"Cloud Monitoring, metrics scopes, alerting policies, burn-rate alerts",
+"Cloud Logging, centralized logging, log routing and sinks",
+"Cloud Trace, Cloud Profiler, Error Reporting, OpenTelemetry, Cloud Assist Investigation",
+"SLI, SLO, SLA, error budgets, MTTR, postmortems",
+"High availability (multi-zone) vs. disaster recovery (multi-region), RTO vs. RPO, Backup & DR Service",
+"Backup-only, warm standby, active-passive, active-active patterns"
+],
+
+"CI/CD, IaC & Governance": [
+"Cloud Build, Cloud Deploy, deploy pipelines, Artifact Registry, Artifact Analysis",
+"Blue-Green, Canary, progressive rollouts, automated rollback, approval gates, policy validation, GitOps",
+"Terraform, Infrastructure as Code, drift prevention, reusable modules, environment promotion",
+"Architecture repositories, review processes, CapEx vs. OpEx cost optimization, billing exports"
+],
+
+"Messaging, Data Engineering & Migration": [
+"Pub/Sub, event-driven and decoupled architectures, async vs. sync patterns",
+"Dataflow (Apache Beam, streaming and batch ETL), Dataproc, Dataproc Serverless, Datastream (CDC), Cloud Composer",
+"Migration Center, Migrate to Virtual Machines, Database Migration Service (DMS), Google Cloud VMware Engine",
+"6Rs (Rehost, Replatform, Refactor, Repurchase, Retire, Retain) and discovery/assessment/prioritization/migration phases"
+],
+
+"AI & Generative AI": [
+"Vertex AI, Model Garden, AI Pipelines, MLOps, AI Hypercomputer (GPUs/TPUs)",
+"Gemini models, Gemini Enterprise, Gemini Enterprise Agent Platform, Agent Builder / Agent Engine, NotebookLM",
+"Dialogflow CX, Cloud Vision API, Document AI, Model Armor, RAG, enterprise search, managed vs. custom models"
+]
+
+};
+
+const roadmapElement = document.getElementById("roadmap");
+const search = document.getElementById("search");
+
+function renderRoadmap(filter = "") {
+
+    roadmapElement.innerHTML = "";
+
+    let total = 0;
+
+    Object.entries(roadmap).forEach(([category, topics], index) => {
+
+        const filteredTopics = topics.filter(topic =>
+            topic.toLowerCase().includes(filter.toLowerCase()) ||
+            category.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (!filteredTopics.length) return;
+
+        const section = document.createElement("div");
+        section.className = "category";
+
+        const header = document.createElement("div");
+        header.className = "category-header";
+
+        const content = document.createElement("div");
+        content.className = "category-content";
+
+        header.innerHTML = `
+            <span>📘 ${category}
+            <span class="category-count">
+                (${filteredTopics.length} topics)
+            </span></span>
+            <span class="arrow">＋</span>
+        `;
+
+        header.onclick = () => {
+            section.classList.toggle("active");
+            header.querySelector(".arrow").textContent =
+                section.classList.contains("active") ? "−" : "＋";
+        };
+
+        filteredTopics.forEach((topic, i) => {
+
+            total++;
+
+            const id = "topic-" +
+                Object.keys(roadmap).indexOf(category) + "-" +
+                topics.indexOf(topic);
+
+            const row = document.createElement("div");
+            row.className = "topic";
+
+            row.innerHTML = `
+                <input type="checkbox" id="${id}">
+                <label for="${id}">${topic}</label>
+            `;
+
+            content.appendChild(row);
+
+        });
+
+        section.appendChild(header);
+        section.appendChild(content);
+        roadmapElement.appendChild(section);
+
+    });
+
+    document.querySelectorAll(".topic input").forEach(input => {
+        input.addEventListener("change", updateProgress);
+    });
+
+    updateProgress();
+}
+
+function updateProgress() {
+
+    const all = document.querySelectorAll(".topic input");
+
+    const completed = document.querySelectorAll(
+        ".topic input:checked"
+    ).length;
+
+    const total = all.length;
+
+    const percentage = total ?
+        Math.round((completed / total) * 100) : 0;
+
+    document.getElementById("totalTopics").textContent = total;
+    document.getElementById("completedTopics").textContent = completed;
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+}
+
+function expandAll() {
+    document.querySelectorAll(".category").forEach(section => {
+        section.classList.add("active");
+        section.querySelector(".arrow").textContent = "−";
+    });
+}
+
+function collapseAll() {
+    document.querySelectorAll(".category").forEach(section => {
+        section.classList.remove("active");
+        section.querySelector(".arrow").textContent = "＋";
+    });
+}
+
+function resetProgress() {
+    if (confirm("Are you sure you want to reset all progress?")) {
+        document.querySelectorAll(".topic input").forEach(input => {
+            input.checked = false;
+        });
+        updateProgress();
+    }
+}
+
+search.addEventListener("input", event => {
+    renderRoadmap(event.target.value);
+});
+
+renderRoadmap();
+
+</script>
+
+</body>
+</html>
