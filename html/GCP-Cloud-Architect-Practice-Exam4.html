@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP Cloud Architect — Practice Questions &amp; Solutions</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-soft: #e8f0fe;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1a73e8 100%);
+      color: #ffffff;
+      padding: 28px 24px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .header-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .stats-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tab-bar-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .tab-bar {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 15px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background-color: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-count {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    main.container {
+      max-width: 1020px;
+      margin: 24px auto 60px;
+      padding: 0 24px;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-group {
+      flex: 1 1 280px;
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="search"], select {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    input[type="search"] {
+      width: 100%;
+    }
+
+    input[type="search"]:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-number {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .case-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .options-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-alt);
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-item.selectable {
+      cursor: pointer;
+    }
+
+    .option-item.selectable:hover {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-item.correct-answer {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-letter {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      margin-top: 1px;
+    }
+
+    .option-item.correct-answer .option-letter {
+      background: var(--success-border);
+      color: #ffffff;
+    }
+
+    .inline-check-btn {
+      margin-top: 14px;
+    }
+
+    .inline-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+    }
+
+    .inline-feedback.show {
+      display: block;
+    }
+
+    .answer-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--success-text);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .explanation-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #1e293b;
+      font-size: 0.94rem;
+    }
+
+    .explanation-label {
+      font-weight: 700;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .q-card {
+        padding: 16px;
+      }
+      .tab-btn {
+        padding: 13px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title-row">
+        <div>
+          <h1>GCP Professional Cloud Architect — Question Bank</h1>
+          <p class="subtitle">70 Practice Questions • Switch between Questions &amp; Options and Answers &amp; Explanations</p>
+        </div>
+        <div class="stats-pill" id="scoreSummary">Attempted: 0 / 70</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar-wrap" role="tablist" aria-label="Study Views">
+    <div class="tab-bar">
+      <button
+        type="button"
+        role="tab"
+        id="tabBtnQuestions"
+        class="tab-btn active"
+        aria-selected="true"
+        aria-controls="panelQuestions"
+        onclick="switchTab('questions')"
+      >
+        Questions &amp; Options
+        <span class="tab-count" id="countQuestions">70</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tabBtnAnswers"
+        class="tab-btn"
+        aria-selected="false"
+        aria-controls="panelAnswers"
+        onclick="switchTab('answers')"
+      >
+        Answers &amp; Explanations
+        <span class="tab-count" id="countAnswers">70</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="controls-card">
+      <div class="search-group">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by question number, keyword, service (e.g., Cloud Run, CMEK, Bigtable)..."
+          aria-label="Search questions"
+          oninput="renderAll()"
+        />
+      </div>
+      <div class="action-group">
+        <select id="caseStudyFilter" aria-label="Filter by case study" onchange="renderAll()">
+          <option value="ALL">All Questions &amp; Case Studies</option>
+          <option value="STANDALONE">Standalone Scenarios Only</option>
+          <option value="KnightMotives Automotive">KnightMotives Automotive</option>
+          <option value="Cymbal Retail">Cymbal Retail</option>
+          <option value="Altostrat Media">Altostrat Media</option>
+          <option value="EHR Healthcare">EHR Healthcare</option>
+        </select>
+        <button type="button" class="btn" id="toggleAllExplanationsBtn" onclick="toggleAllExplanations()" style="display: none;">
+          Hide All Explanations
+        </button>
+        <button type="button" class="btn" onclick="resetSelections()">Reset Selections</button>
+      </div>
+    </div>
+
+    <section
+      id="panelQuestions"
+      class="tab-panel active"
+      role="tabpanel"
+      aria-labelledby="tabBtnQuestions"
+    ></section>
+
+    <section
+      id="panelAnswers"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tabBtnAnswers"
+    ></section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "case_study": null,
+    "question": "A financial services company operates a multi-tier application on Google Cloud. Its web and API tiers experience unpredictable traffic, while its transaction-processing tier requires specialized machine configurations and low latency. Each tier must scale independently, and the transaction tier must remain available during zonal failures. The company wants to minimize operational overhead without redesigning the application. Which architecture best meets these requirements?",
+    "options": [
+      "Deploy all tiers on regional GKE Autopilot with Horizontal Pod Autoscaling.",
+      "Deploy web and API tiers on Cloud Run, and transaction processing on a regional Compute Engine managed instance group with autoscaling.",
+      "Deploy all tiers on Cloud Run with automatic scaling and minimum instances for transaction processing.",
+      "Deploy all tiers on Compute Engine managed instance groups across multiple zones with autoscaling and committed use discounts."
+    ],
+    "answer": 1,
+    "explanation": "Cloud Run provides serverless, automatic scaling with minimal operational overhead for the unpredictable web and API tiers. For the transaction-processing tier requiring specialized machine configurations, low latency, and zonal resilience without redesigning the application, a regional Compute Engine managed instance group (MIG) with autoscaling distributes instances across multiple zones in a region and lets you choose specific machine types."
+  },
+  {
+    "id": 2,
+    "case_study": null,
+    "question": "A multinational e-commerce company is migrating its payment platform to Google Cloud. It must comply with PCI DSS while minimizing its cardholder data environment (CDE). Currently, credit card numbers and CVV values are stored alongside customer profiles in a shared database. The company wants to retain its existing application while reducing compliance scope. What should you recommend to minimize PCI DSS scope?",
+    "options": [
+      "Integrate a PCI DSS-compliant payment processor using tokenization, store only payment tokens, and prevent the application from receiving or storing CVV values.",
+      "Encrypt the database using Cloud KMS CMEK while retaining all credit card data.",
+      "Move the database into a private VPC and use Cloud Armor to protect payment records.",
+      "Use Sensitive Data Protection to scan the database and mask credit card numbers after each transaction."
+    ],
+    "answer": 0,
+    "explanation": "Replacing raw Primary Account Numbers (PANs) with tokens from a PCI DSS-compliant payment processor and never receiving or storing CVV/CVC data removes sensitive cardholder data from the application database, drastically shrinking the PCI DSS Cardholder Data Environment (CDE) scope. Encryption (CMEK), network controls, or post-transaction masking alone do not remove raw card data from PCI DSS scope."
+  },
+  {
+    "id": 3,
+    "case_study": null,
+    "question": "A financial services company operates a customer-facing payment application on Google Kubernetes Engine (GKE). The application receives frequent updates, and the business wants to release new features without interrupting ongoing transactions. The development team needs to validate new application versions against a small percentage of production traffic before making them available to all customers. The company also requires the ability to quickly revert to the previous stable version if the new release causes errors, while minimizing operational overhead. What should the Professional Cloud Architect recommend to implement this deployment strategy?",
+    "options": [
+      "Configure GKE Deployments with rolling updates and increase the maxSurge parameter to allow additional application instances during deployment.",
+      "Deploy the new application version to a separate GKE cluster and use Cloud DNS to gradually redirect users to the new cluster.",
+      "Use Cloud Build to deploy the new application version directly to the existing GKE Deployment and rely on Kubernetes readiness probes to determine whether the release should continue.",
+      "Implement a canary deployment strategy using separate GKE Deployments and gradually shift production traffic to the new version using Google Cloud Service Mesh."
+    ],
+    "answer": 3,
+    "explanation": "Using separate GKE Deployments for the stable and canary versions paired with Google Cloud Service Mesh (Traffic Director / Envoy-based traffic management) enables fine-grained, percentage-based traffic shifting to validate new versions in production and instant traffic rollback if issues arise, with low operational overhead. DNS changes have caching delays, and rolling updates or readiness probes alone do not provide controlled percentage traffic splitting."
+  },
+  {
+    "id": 4,
+    "case_study": "KnightMotives Automotive",
+    "question": "KnightMotives Automotive operates an on-premises warranty management platform with three components: a notification module without specialized business logic, a proprietary warranty calculation engine containing business-critical algorithms, and a commercial reporting application. The company plans to migrate to Google Cloud within nine months while reducing licensing costs and operational overhead. The reporting functionality is available through a managed SaaS offering. Which disposition strategy provides the best balance between cost, reliability, and operational efficiency?",
+    "options": [
+      "Purchase SaaS replacements for all three components and decommission the existing platform.",
+      "Rehost all components on Compute Engine, retaining existing licenses and architecture.",
+      "Replace notifications with managed messaging, retain and modernize the proprietary calculation engine, and purchase the reporting SaaS solution.",
+      "Rewrite all components as Cloud Run microservices, including replacing the warranty calculation algorithms."
+    ],
+    "answer": 2,
+    "explanation": "A hybrid modernization/disposition strategy fits best: replacing commodity notifications with managed messaging reduces operational overhead, adopting the commercial reporting SaaS avoids licensing/maintenance overhead, and retaining/modernizing the proprietary calculation engine preserves critical business IP within a nine-month timeline without risky rewrites of core algorithms."
+  },
+  {
+    "id": 5,
+    "case_study": null,
+    "question": "A financial services company runs a customer-facing microservices application on GKE across multiple Google Cloud projects. Each project has separate monitoring dashboards, making incident detection difficult. The company wants centralized dashboards and alerts based on application availability and latency, with minimal operational overhead. What should you recommend?",
+    "options": [
+      "Configure Cloud Trace across all services and use trace sampling to generate alerts for increased latency.",
+      "Export all application metrics to BigQuery using Cloud Logging sinks and run scheduled queries to detect performance issues.",
+      "Configure Cloud Monitoring with a metrics scope covering all relevant projects, and create centralized dashboards and alerting policies based on service-level indicators.",
+      "Deploy Prometheus and Grafana on a dedicated GKE cluster and configure federation across all application clusters."
+    ],
+    "answer": 2,
+    "explanation": "A Cloud Monitoring metrics scope aggregates metrics from multiple Google Cloud projects into a single centralized view, allowing you to build unified dashboards and Service Level Indicator (SLI) / Service Level Objective (SLO) alerting policies for availability and latency with minimal operational overhead."
+  },
+  {
+    "id": 6,
+    "case_study": null,
+    "question": "A financial services company plans to migrate 600 VMs, 35 databases, and interconnected applications to Google Cloud within six months. It has a strict budget and must compare Compute Engine, GKE, and managed database services. Resource utilization varies significantly, and production data must remain protected during discovery. Which approach best supports secure, cost-effective migration planning?",
+    "options": [
+      "Export infrastructure inventory to BigQuery, build custom cost-estimation queries, and use Migrate to Virtual Machines to prioritize workloads based on replication progress.",
+      "Perform a one-time infrastructure scan, select Compute Engine machine types based on hardware specifications, and estimate costs using the Pricing Calculator.",
+      "Use Migration Center discovery tools to collect infrastructure, utilization, software, and dependency information over multiple days. Group workloads, compare target architectures, generate TCO estimates, and prioritize migration waves.",
+      "Discover infrastructure and migrate the workloads with the highest resource consumption first. Map application dependencies during migration execution."
+    ],
+    "answer": 2,
+    "explanation": "Migration Center collects multi-day utilization data (crucial when utilization varies), maps application and server dependencies, evaluates target platforms (Compute Engine, GKE, managed databases), generates TCO comparisons, and helps plan migration waves before cutover."
+  },
+  {
+    "id": 7,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail wants to automate product catalog enrichment using AI models. It selects an open-weight multimodal model from Model Garden to process supplier images and product descriptions. The company requires inference to run within its own Google Cloud project and VPC network. Which approach should you recommend?",
+    "options": [
+      "Self-deploy the model from Model Garden to an Agent Platform endpoint within Cymbal's project and VPC, using IAM-controlled service identities.",
+      "Use a managed MaaS API and assume it automatically deploys the model inside Cymbal's VPC.",
+      "Use Gemini's managed API and configure Cloud NAT to keep inference traffic inside Cymbal's VPC.",
+      "Download the model and deploy it on Compute Engine with a public IP address."
+    ],
+    "answer": 0,
+    "explanation": "Self-deploying an open-weight model from Model Garden to a Vertex AI / platform endpoint within the customer's own Google Cloud project and VPC (with Private Service Connect / VPC peering and IAM service identities) keeps model inference inside your controlled environment and VPC boundary."
+  },
+  {
+    "id": 8,
+    "case_study": "Altostrat Media",
+    "question": "Altostrat Media is a media and entertainment company delivering digital content through cloud-based applications. Its engineering teams need to optimize distributed workloads as traffic and content-processing demands increase. Existing infrastructure metrics show CPU and memory utilization but cannot identify inefficient application components. The company wants repeatable performance testing to detect bottlenecks and prevent regressions before production deployments. Which approach should the Professional Cloud Architect recommend?",
+    "options": [
+      "Enable Cloud Audit Logs for application workloads and analyze administrative activity to identify inefficient functions and resource-intensive execution paths.",
+      "Integrate Google Cloud Profiler into supported workloads to identify CPU and memory allocation hotspots, and establish repeatable load-testing benchmarks to compare application performance across releases.",
+      "Use Cloud Monitoring dashboards to compare infrastructure utilization after deployments and increase GKE node capacity whenever CPU utilization exceeds thresholds.",
+      "Deploy additional application replicas and use Cloud Trace to determine which functions consume the most CPU during peak traffic."
+    ],
+    "answer": 1,
+    "explanation": "Cloud Profiler continuously analyzes application execution to pinpoint CPU and memory allocation hotspots at the code/function level, while repeatable load-testing benchmarks in pre-production detect performance regressions before changes reach production."
+  },
+  {
+    "id": 9,
+    "case_study": null,
+    "question": "A financial services company stores sensitive transaction records and financial reports in Cloud Storage. The analytics team needs read-only access, while the finance team requires read and write permissions. The company wants centralized IAM management and protection against accidental public exposure. What should you do?",
+    "options": [
+      "Enable Public Access Prevention and distribute signed URLs to all employees.",
+      "Enable uniform bucket-level access and Public Access Prevention, then grant appropriate IAM roles to Google Groups.",
+      "Disable uniform bucket-level access and manage permissions using individual object ACLs.",
+      "Grant both teams the Storage Admin role and rely on application-level authorization."
+    ],
+    "answer": 1,
+    "explanation": "Enabling uniform bucket-level access ensures permissions are governed centrally via IAM rather than fragmented object ACLs, enabling Public Access Prevention blocks public access across the bucket/organization, and assigning least-privilege IAM roles (such as Storage Object Viewer and Storage Object Creator/User) to Google Groups simplifies group-based access management."
+  },
+  {
+    "id": 10,
+    "case_study": null,
+    "question": "A media company wants to automate video metadata processing. When a video is uploaded to Cloud Storage, the system must extract metadata, call an external ML API, and store results in Firestore. Processing times vary, and traffic spikes during peak publishing periods. The company wants automatic scaling, low operational overhead, and minimal costs during inactivity. What should you recommend?",
+    "options": [
+      "Deploy the application on GKE Autopilot with horizontal pod autoscaling and periodic Cloud Storage polling.",
+      "Deploy the application using Cloud Run functions and configure minimum instances to maintain processing capacity.",
+      "Deploy the application as a Cloud Run service, triggered by Cloud Storage events through Eventarc, with automatic scaling.",
+      "Deploy the application on Compute Engine managed instance groups with autoscaling and Cloud Storage notifications."
+    ],
+    "answer": 2,
+    "explanation": "Deploying a Cloud Run service triggered by Cloud Storage object-finalized events via Eventarc provides event-driven execution, automatic scaling across traffic spikes, scale-to-zero cost savings during inactivity, support for variable/multi-minute processing durations, and low operational overhead."
+  },
+  {
+    "id": 11,
+    "case_study": null,
+    "question": "A global media company processes 20 TB of data daily. Most data supports historical analytics and machine learning, with results needed within four hours. A small subset requires real-time analysis within seconds to detect abnormal behavior. The company wants low costs, minimal infrastructure management, and seven-year raw data retention. Which architecture best meets these requirements?",
+    "options": [
+      "Store raw data in Cloud Storage with lifecycle and retention policies. Use Dataflow batch pipelines for historical processing and Pub/Sub with Dataflow streaming pipelines for latency-sensitive events. Store analytical results in BigQuery.",
+      "Process all incoming data through continuous Cloud Dataflow streaming pipelines and store results in Bigtable before exporting them to BigQuery.",
+      "Load all data into BigQuery and use scheduled queries every five minutes for both historical analytics and real-time alerts.",
+      "Run continuously available Dataproc clusters with Apache Spark for both batch and streaming workloads, storing raw data on Persistent Disk."
+    ],
+    "answer": 0,
+    "explanation": "Cloud Storage with lifecycle rules and retention policies provides cost-effective seven-year archival storage for 20 TB/day of raw data. Serverless Dataflow batch handles scheduled/historical processing within four hours, Pub/Sub + Dataflow streaming processes real-time anomaly events within seconds, and BigQuery serves analytical queries with minimal infrastructure management."
+  },
+  {
+    "id": 12,
+    "case_study": null,
+    "question": "A media company is migrating its video processing platform to Google Cloud. Traffic is unpredictable, and processing workloads can take several minutes. The company needs private backend services, durable video storage, global content delivery, and automatic scaling without paying for idle resources. What should the company do?",
+    "options": [
+      "Deploy workloads on Compute Engine managed instance groups, store videos on Persistent Disk, and expose processing services through public IP addresses.",
+      "Deploy workloads on GKE Standard, use Filestore for video storage, and manually manage node pools for peak traffic.",
+      "Deploy workloads on Cloud Run, store videos in Cloud Storage, distribute content using Cloud CDN, and restrict backend access using internal ingress controls.",
+      "Deploy workloads on Cloud Run functions, store videos in Bigtable, and use Cloud NAT for global content delivery."
+    ],
+    "answer": 2,
+    "explanation": "Cloud Run scales automatically and can scale down when idle while supporting multi-minute processing requests and internal ingress restrictions for private backend services. Cloud Storage provides durable object storage for videos, and Cloud CDN delivers content globally with low latency."
+  },
+  {
+    "id": 13,
+    "case_study": null,
+    "question": "A global SaaS provider runs an application in us-central1 and maintains a secondary environment in us-east1. The application uses regional managed instance groups and Cloud SQL for PostgreSQL. The company requires regional disaster recovery with an RTO below 15 minutes and an RPO below five minutes. It wants to minimize costs without running both regions at full capacity. Which approach best meets these requirements?",
+    "options": [
+      "Use Cloud SQL regional HA in us-central1 and configure a Cloud Run function to recreate the application and database in us-east1 after an outage.",
+      "Run active-active deployments in both regions, use global load balancing, and synchronize databases through scheduled exports.",
+      "Maintain minimal application capacity in us-east1, use Cloud SQL automated backups, and restore the database after redirecting traffic through Cloud DNS.",
+      "Maintain a warm standby application deployment in us-east1, use global external Application Load Balancing for failover, and configure cross-region Cloud SQL replication with a tested promotion procedure."
+    ],
+    "answer": 3,
+    "explanation": "A warm standby in us-east1 paired with a cross-region Cloud SQL replica keeps replication lag low (meeting RPO < 5 minutes) and allows fast traffic cutover via a global external Application Load Balancer and replica promotion (meeting RTO < 15 minutes) without paying for full active-active capacity in both regions."
+  },
+  {
+    "id": 14,
+    "case_study": null,
+    "question": "A multinational retailer is building a data ingestion platform for 200 suppliers. Suppliers must submit inventory updates through REST APIs and batch files. The platform must validate records, remove duplicates, and make processed data available for analytics within two minutes. Traffic is unpredictable, and the platform must maintain 99.9% availability, ensure EU data residency for European suppliers, and minimize operational overhead. Permanently running large compute clusters is not affordable. Which architecture best satisfies all functional and non-functional requirements?",
+    "options": [
+      "Use Apigee for API management, GKE Standard for ingestion services, and self-managed Apache Kafka for event processing. Store results in BigQuery and configure Kubernetes autoscaling.",
+      "Use Cloud Run for API ingestion and file processing, Pub/Sub for asynchronous buffering, and Dataflow streaming pipelines for validation, deduplication, and transformation. Store processed data in EU BigQuery datasets and configure services to scale with demand.",
+      "Use Cloud Run functions to ingest supplier updates directly into BigQuery. Schedule duplicate detection and cleanup using Cloud Scheduler, with all resources deployed in the EU.",
+      "Use GKE Autopilot for ingestion services, Pub/Sub for buffering, and Dataflow for processing. Store results in BigQuery and configure autoscaling across components."
+    ],
+    "answer": 1,
+    "explanation": "Cloud Run handles REST API and batch file ingestion with automatic scaling and low overhead, Pub/Sub buffers bursts asynchronously, and Dataflow streaming performs near-real-time validation, deduplication, and transformation so data lands in EU-region BigQuery datasets within two minutes without permanently running large clusters."
+  },
+  {
+    "id": 15,
+    "case_study": null,
+    "question": "A global retailer is migrating its e-commerce platform to Google Cloud. Its containerized microservices run on GKE, with transactions stored in Cloud SQL. Developers want several releases daily, while operations requires minimal disruption, rapid rollback, and clear incident ownership. The company has a small operations team and wants to avoid maintaining custom deployment infrastructure. Multiple deployment strategies are technically viable, but the solution must balance reliability, release speed, and operational overhead. Which approach best satisfies these requirements?",
+    "options": [
+      "Use Kubernetes rolling updates with readiness and liveness probes. Let developers manage deployments independently and rely on Cloud Logging for operations to investigate incidents.",
+      "Use blue/green deployments with separate GKE clusters for each release. Require manual validation and operations approval before switching production traffic.",
+      "Use Cloud Deploy with canary deployments, automated verification and rollback, SLOs, error budgets, deployment notifications, and shared development and operations accountability.",
+      "Build custom deployment orchestration using Compute Engine, scripts, and centralized monitoring. Require operations to approve and execute every production deployment."
+    ],
+    "answer": 2,
+    "explanation": "Cloud Deploy provides managed delivery pipelines with canary deployments, automated verification/rollback, and notifications without custom orchestration overhead. Combining it with SLOs, error budgets, and shared dev/ops ownership supports high-velocity releases while protecting reliability for a small operations team."
+  },
+  {
+    "id": 16,
+    "case_study": null,
+    "question": "A healthcare analytics company processes several terabytes of data to train TensorFlow models. It wants to automate preprocessing, distributed training, evaluation, and deployment using Agent Platform Pipelines. Independent tasks should execute concurrently, and models must only be deployed when evaluation thresholds are met. The company wants to minimize operational overhead and preserve its TensorFlow development practices. Which approach should you recommend?",
+    "options": [
+      "Rebuild the workflow using Kubeflow Pipelines SDK v2 and automatically deploy every successfully trained model.",
+      "Use Cloud Composer, Dataflow, and Compute Engine VMs with custom scripts for evaluation and deployment.",
+      "Use TFX with Agent Platform Pipelines, delegate large-scale processing to BigQuery or Dataflow, parallelize independent tasks, and condition deployment on evaluation results.",
+      "Deploy self-managed Kubeflow on GKE with dedicated GPU nodes and Kubernetes CronJobs."
+    ],
+    "answer": 2,
+    "explanation": "TensorFlow Extended (TFX) aligns naturally with TensorFlow workflows and pipelines, supports parallelizing independent steps and conditional deployment based on evaluation metrics, and can offload heavy data processing to managed services like BigQuery or Dataflow with low operational overhead."
+  },
+  {
+    "id": 17,
+    "case_study": null,
+    "question": "A financial technology company is modernizing its payment platform using microservices deployed on Cloud Run. Multiple teams currently deploy directly to production after local testing, causing inconsistent releases and frequent incidents. The company wants a standardized SDLC with automated testing, repeatable deployments, quick rollbacks, and minimal infrastructure management. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Deploy Jenkins on Compute Engine, configure custom build and test scripts, and use SSH-based scripts to update Cloud Run services.",
+      "Use Cloud Scheduler to periodically trigger Cloud Run jobs that build images from source code and deploy directly to production without separate testing environments.",
+      "Configure Cloud Build triggers to run automated tests, build container images, store them in Artifact Registry, and use Cloud Deploy to promote validated images through staging and production.",
+      "Let developers build images locally, upload them to Artifact Registry, and use Cloud Run traffic splitting for production deployments after manual approval."
+    ],
+    "answer": 2,
+    "explanation": "A managed CI/CD pipeline using Cloud Build (automated tests and container builds), Artifact Registry (versioned image storage), and Cloud Deploy (progressive promotion across staging and production with rollback support) standardizes releases and eliminates ad-hoc local deployments with minimal infrastructure overhead."
+  },
+  {
+    "id": 18,
+    "case_study": null,
+    "question": "An international e-commerce company is redesigning its order management platform on Google Cloud. It serves customers in North America and Europe and must handle seasonal traffic spikes. Inventory reservations require strong consistency across regions to prevent overselling, and the platform must continue operating if an entire region becomes unavailable. The company also wants low-latency access, managed databases, and automatic scaling without manual provisioning. Which architecture provides the best balance of global availability, transactional consistency, scalability, and operational efficiency?",
+    "options": [
+      "Deploy Cloud Run services in multiple regions behind a global external Application Load Balancer. Use multi-region Cloud Spanner for strongly consistent inventory and order transactions.",
+      "Deploy multi-region GKE Standard clusters behind a global external Application Load Balancer. Use multi-region Cloud Spanner and Kubernetes autoscaling to handle seasonal demand.",
+      "Deploy multi-region Cloud Run services behind a global external Application Load Balancer. Use Bigtable for inventory and orders, implementing application-level consistency checks and asynchronous replication.",
+      "Deploy multi-region Cloud Run services behind a global external Application Load Balancer. Use Cloud SQL for PostgreSQL with regional HA and a cross-region read replica, promoting it during regional failures."
+    ],
+    "answer": 0,
+    "explanation": "Multi-region Cloud Spanner provides external (strong) consistency across regions with high availability and regional failover to prevent overselling, while Cloud Run behind a global external Application Load Balancer scales automatically across North America and Europe with minimal operational overhead."
+  },
+  {
+    "id": 19,
+    "case_study": null,
+    "question": "A multinational enterprise is migrating a business-critical application to Google Cloud. The application consists of Compute Engine VMs and a self-managed PostgreSQL database. The company requires an RPO of 5 minutes and an RTO of 30 minutes for regional disasters, with daily backups retained for 90 days. Backups must be protected from production administrator compromise, and the company wants to minimize costs without maintaining a permanently running duplicate environment. Which solution should you recommend to best meet the company's backup, recovery, security, and cost requirements?",
+    "options": [
+      "Deploy a complete duplicate application environment in a second region with synchronous database replication and identical Compute Engine capacity. Configure daily snapshots with 90-day retention.",
+      "Use Backup and DR Service for scheduled backups with cross-region protection in a separate project. Configure PostgreSQL continuous archiving and point-in-time recovery to meet the 5-minute RPO, automate recovery procedures, and regularly test the 30-minute RTO.",
+      "Configure daily Persistent Disk snapshots and Cloud Storage object versioning in the production project. Use Terraform to recreate the application infrastructure in another region after a disaster.",
+      "Use Backup and DR Service with daily backups stored in a separate project and cross-region protection. Rely exclusively on these daily backups to recover the database and application infrastructure."
+    ],
+    "answer": 1,
+    "explanation": "Daily backups alone cannot achieve a 5-minute RPO\u2014PostgreSQL WAL continuous archiving and point-in-time recovery (PITR) are required. Storing backups with cross-region protection in a separate project isolates them from production admin compromise, and automated recovery testing validates the 30-minute RTO without paying for a permanently duplicated active environment."
+  },
+  {
+    "id": 20,
+    "case_study": null,
+    "question": "A global e-commerce company operates its online storefront on Google Cloud using a monolithic application deployed on Compute Engine virtual machines. The business has expanded into new international markets, and its leadership expects traffic to grow significantly during seasonal campaigns. The current architecture requires frequent manual capacity adjustments, and development teams cannot release new features independently. The company wants to evolve its architecture incrementally while minimizing operational overhead and avoiding a disruptive application rewrite. What should the Professional Cloud Architect recommend to best support the company's evolving business requirements?",
+    "options": [
+      "Move the entire application to larger Compute Engine machine types and configure a managed instance group with scheduled autoscaling to accommodate seasonal traffic.",
+      "Containerize the application incrementally and migrate suitable components to Cloud Run, using managed autoscaling and independently deployable services as business requirements evolve.",
+      "Migrate the entire application to Google Kubernetes Engine (GKE) Autopilot immediately, redesigning all application components as microservices before the next seasonal campaign.",
+      "Migrate the application to a single Cloud Run service without changing its architecture, and increase the minimum instance count to handle anticipated international traffic."
+    ],
+    "answer": 1,
+    "explanation": "Incremental containerization and strangler-fig migration of components to Cloud Run allow teams to decouple and deploy services independently over time, benefit from automatic scaling, and avoid a high-risk big-bang rewrite or manual capacity tuning."
+  },
+  {
+    "id": 21,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail receives inventory updates from hundreds of stores throughout the day. Files are stored in Cloud Storage and must be validated, transformed, and loaded into BigQuery. Processing demand increases significantly during promotions, and the company prefers fully managed services with automatic scaling. Which solution should you recommend?",
+    "options": [
+      "Use Dataflow with Apache Beam to process Cloud Storage files and write transformed records to BigQuery, enabling autoscaling.",
+      "Use an autoscaling Dataproc cluster to execute Spark jobs and write results to BigQuery.",
+      "Use Compute Engine instances running custom Python scripts to process files and upload results to BigQuery.",
+      "Deploy GKE Autopilot and run containers that periodically scan Cloud Storage for new files."
+    ],
+    "answer": 0,
+    "explanation": "Dataflow (Apache Beam) is a serverless, fully managed data processing service with automatic scaling and native BigQuery connectors, making it ideal for validating, transforming, and loading store inventory files during promotional spikes with low operational overhead."
+  },
+  {
+    "id": 22,
+    "case_study": null,
+    "question": "A financial services company is developing microservices for GKE. Its 12 developers work across different workstations and need browser-based development without installing local tools. They require integrated Kubernetes manifest editing, container building, deployment, and debugging while minimizing environment maintenance. What should the cloud architect recommend?",
+    "options": [
+      "Provision individual Compute Engine VMs with Visual Studio Code and the Google Cloud CLI, configuring each environment manually.",
+      "Deploy a centralized GKE development cluster and give developers SSH access to worker nodes for editing and debugging.",
+      "Use Cloud Build as an interactive development environment for editing code, managing Kubernetes manifests, and debugging applications.",
+      "Use Cloud Shell Editor with built-in Cloud Code to develop, deploy, and debug Kubernetes applications directly in the browser."
+    ],
+    "answer": 3,
+    "explanation": "Cloud Shell Editor with Cloud Code provides a browser-based IDE pre-configured with Google Cloud CLI, kubectl, and Skaffold/Kubernetes tooling so developers can edit manifests, build/deploy containers, and debug GKE workloads directly in the browser with minimal environment maintenance."
+  },
+  {
+    "id": 23,
+    "case_study": null,
+    "question": "A financial services company runs a transaction reconciliation application on Cloud Run. It uses Cloud Storage to retrieve transaction files and BigQuery to analyze discrepancies. The application currently uses manually constructed REST requests and long-lived service account keys stored as environment variables. The security team wants to eliminate static credentials, while operations wants to minimize maintenance as the application scales. What should you recommend to improve API integration, security, and operational efficiency?",
+    "options": [
+      "Continue using REST requests but generate separate service account keys for each Cloud Run instance and rotate them every 90 days.",
+      "Deploy a Compute Engine instance to generate OAuth 2.0 access tokens for all Cloud Run instances.",
+      "Replace REST requests with Google Cloud client libraries and use Application Default Credentials (ADC) with the service account attached to Cloud Run.",
+      "Use Google Cloud client libraries but embed a service account JSON key in the application container image."
+    ],
+    "answer": 2,
+    "explanation": "Attaching a dedicated runtime service account to Cloud Run and using Application Default Credentials (ADC) with official Google Cloud client libraries eliminates static/long-lived service account keys by automatically obtaining short-lived credentials via the metadata server while simplifying API calls and error handling."
+  },
+  {
+    "id": 24,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail operates an e-commerce platform with significant traffic fluctuations during seasonal sales. The company expects transaction volumes to grow and wants to modernize its architecture using managed Google Cloud services. Its priorities are automatic scaling, reliable product information access, and minimal operational overhead. Which architecture should you recommend?",
+    "options": [
+      "Deploy microservices to GKE Standard with cluster autoscaling and self-managed Redis on Compute Engine.",
+      "Deploy the application to App Engine Standard and store product and inventory records in Cloud Storage, using Cloud CDN for distribution.",
+      "Deploy stateless services to Cloud Run, use Memorystore for Redis caching, and configure Cloud SQL read replicas where appropriate.",
+      "Deploy the application on Compute Engine managed instance groups with CPU-based autoscaling and Cloud SQL."
+    ],
+    "answer": 2,
+    "explanation": "Cloud Run automatically scales stateless microservices during seasonal traffic spikes with minimal management overhead, Memorystore for Redis provides managed caching for fast/resilient product catalog access, and Cloud SQL read replicas help scale read workloads while keeping transactional data managed."
+  },
+  {
+    "id": 25,
+    "case_study": null,
+    "question": "A multinational financial services company uses Apigee X to expose APIs receiving 20 million requests daily, with traffic expected to triple within 18 months. Many requests retrieve relatively static reference data, while others return personalized financial information that must remain current. The company wants to reduce latency and database load, enforce per-consumer quotas, protect backend services from traffic spikes, and minimize operational overhead. Which approach provides the best balance of performance, cost efficiency, traffic governance, and operational simplicity?",
+    "options": [
+      "Deploy a self-managed Redis cluster on GKE, use Cloud CDN to cache all API responses, and replace Apigee quotas with Cloud Armor rate limiting.",
+      "Deploy Memorystore for Redis to cache all API responses, including personalized financial information, and use Apigee X only for OAuth 2.0 authentication.",
+      "Increase Cloud Run instance capacity to handle projected peak traffic and disable caching to ensure every request retrieves the latest data.",
+      "Implement Apigee X response caching for eligible reference-data GET requests with appropriate expiration policies. Keep personalized financial requests uncached and enforce per-consumer quotas and SpikeArrest policies."
+    ],
+    "answer": 3,
+    "explanation": "Apigee X natively supports response caching with TTL/expiration for eligible static/reference GET requests (reducing latency and backend load) while keeping personalized financial responses uncached so they stay current. Apigee quotas enforce per-consumer usage limits and SpikeArrest smooths traffic bursts without managing extra caching clusters."
+  },
+  {
+    "id": 26,
+    "case_study": null,
+    "question": "A financial services company is migrating its customer-facing application to Google Cloud. Its GKE workloads must communicate privately with an on-premises payment system. Development and production environments must remain isolated, while network administration is centralized. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Deploy everything in one VPC, use firewall rules for environment isolation, and connect to the on-premises system over the public internet.",
+      "Create separate VPCs for each environment, connect them using VPC Network Peering, and use Cloud VPN for on-premises connectivity.",
+      "Create separate VPCs, use Cloud Router to connect them, and configure Private Service Connect for on-premises connectivity.",
+      "Implement Shared VPC with a centralized host project, deploy environments in separate service projects, and use Cloud Interconnect for private on-premises connectivity."
+    ],
+    "answer": 3,
+    "explanation": "Shared VPC centralizes network administration in a host project while isolating dev and prod workloads across separate service projects (with separate subnets/IAM/policies), and Cloud Interconnect provides dedicated, private, high-throughput connectivity to on-premises systems for financial workloads."
+  },
+  {
+    "id": 27,
+    "case_study": null,
+    "question": "A logistics company is migrating its customer-facing applications to Google Cloud while retaining an on-premises order management system that exposes SOAP APIs. Cloud Run applications must receive order updates within seconds, even during temporary outages. The company wants reliable message delivery with minimal operational overhead. What should you recommend?",
+    "options": [
+      "Connect Cloud Run applications directly to the legacy database through Cloud VPN and periodically query order tables.",
+      "Use Apigee to expose REST endpoints and have Cloud Run applications continuously poll them for updates.",
+      "Deploy a self-managed Kafka cluster on Compute Engine and integrate the legacy system directly with Kafka.",
+      "Deploy an integration service on Cloud Run to consume SOAP updates, transform them into messages, and publish them to Pub/Sub for Cloud Run applications to consume."
+    ],
+    "answer": 3,
+    "explanation": "A lightweight Cloud Run integration service can consume SOAP updates, transform them into event messages, and publish them to Pub/Sub. Pub/Sub delivers messages within seconds, buffers events durably during temporary consumer/application disruptions, and requires no self-managed broker cluster."
+  },
+  {
+    "id": 28,
+    "case_study": null,
+    "question": "A global media company operates an on-premises video processing platform with 120 aging servers that require replacement. Processing demand fluctuates up to five times during major sporting events and remains low otherwise. Finance wants to reduce upfront CapEx, while engineering wants to minimize infrastructure management without sacrificing performance. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Migrate to GKE Standard with a fixed node pool sized for peak demand and reserve capacity.",
+      "Purchase Compute Engine committed use discounts for peak demand and permanently provision enough VMs to handle maximum workloads.",
+      "Migrate batch processing workloads to Cloud Run Jobs, using automatic scaling and pay-per-use pricing.",
+      "Purchase replacement on-premises servers through long-term financing and schedule workloads to reduce off-peak utilization."
+    ],
+    "answer": 2,
+    "explanation": "Cloud Run Jobs is purpose-built for batch/processing workloads, automatically scales across 5x demand spikes during sporting events, charges per use rather than leaving peak capacity idle off-peak, eliminates server CapEx, and minimizes infrastructure management."
+  },
+  {
+    "id": 29,
+    "case_study": "KnightMotives Automotive",
+    "question": "KnightMotives Automotive plans to migrate selected workloads to Google Cloud while maintaining integration with existing enterprise systems. Some applications support business-critical vehicle services and cannot tolerate prolonged downtime. The migration must account for application dependencies, hybrid connectivity, and workload testing. Which approach should the Professional Cloud Architect recommend?",
+    "options": [
+      "Migrate applications directly to Compute Engine and resolve dependency issues after production cutover.",
+      "Migrate all databases to Cloud SQL first and move application servers independently, because managed databases eliminate dependency planning.",
+      "Establish Cloud VPN, migrate all applications simultaneously, and use Google Cloud Observability to identify problems after cutover.",
+      "Map application dependencies, identify network and data requirements, establish hybrid connectivity, and test workloads in preproduction before migrating in dependency-aware waves."
+    ],
+    "answer": 3,
+    "explanation": "For business-critical systems with hybrid integrations, discovering dependencies first, setting up hybrid connectivity, validating in pre-production, and migrating in dependency-aware waves prevents broken integrations and minimizes downtime during cutover."
+  },
+  {
+    "id": 30,
+    "case_study": null,
+    "question": "A retail analytics company is building a customer churn prediction solution using Gemini Enterprise Agent Platform. Customer transaction records are stored in BigQuery, while historical customer interaction data is exported as CSV files to Cloud Storage. The data science team needs to combine these datasets for model training, including records containing nested and repeated fields. The company wants to minimize unnecessary data movement and simplify data preparation. What should you recommend to prepare the data for integration with Agent Platform?",
+    "options": [
+      "Load all datasets into Memorystore for Redis and use a custom Python application to retrieve the records and construct the training dataset for Agent Platform.",
+      "Export all BigQuery tables to CSV files in Cloud Storage and combine them with the existing CSV datasets before importing the resulting files into Agent Platform.",
+      "Keep structured transaction and interaction data in BigQuery, use BigQuery SQL to clean, transform, and join the datasets, and provide the resulting BigQuery table or view directly to Agent Platform for training.",
+      "Copy all datasets into Cloud SQL, normalize the records into relational tables, and connect Agent Platform to Cloud SQL through a custom application."
+    ],
+    "answer": 2,
+    "explanation": "BigQuery natively supports nested and repeated (STRUCT/ARRAY) fields and SQL joins/transformations at scale while avoiding CSV export/import round-trips or custom ETL pipelines. Preparing the joined dataset in a BigQuery table or view minimizes data movement and simplifies integration."
+  },
+  {
+    "id": 31,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail operates an e-commerce platform on Google Cloud and is updating its order-processing services running on GKE. Because order processing is business-critical, the company must validate functionality, API compatibility, and performance before exposing customers to changes. It wants automated testing and gradual production releases without maintaining a separate orchestration platform. Which approach should the Professional Cloud Architect recommend?",
+    "options": [
+      "Deploy the new version to all production GKE workloads and use Google Cloud Observability to detect regressions through logs and metrics.",
+      "Integrate automated unit, integration, and performance tests into Cloud Build, validate releases in staging, and use GKE canary deployments to gradually introduce changes into production.",
+      "Create a separate GKE cluster for every release, manually execute integration tests, and migrate all production traffic after testing.",
+      "Use Cloud Monitoring uptime checks and consider releases successful whenever application endpoints return HTTP 200 responses."
+    ],
+    "answer": 1,
+    "explanation": "Automating unit, integration, and performance tests in Cloud Build and validating in staging catches issues early, while canary deployments on GKE roll out changes gradually to production with lower blast radius and without creating a brand-new cluster per release."
+  },
+  {
+    "id": 32,
+    "case_study": null,
+    "question": "A global financial services company is migrating its customer-facing application to Google Cloud. Engineering recommends Cloud Run to reduce operational overhead, but security requires strict network and identity controls, while finance is concerned about unpredictable costs. Executives expect improved availability and migration completion within six months. The architect must facilitate agreement before finalizing the solution. What should the Professional Cloud Architect do FIRST to align stakeholders with the company's business objectives?",
+    "options": [
+      "Let the security team define the architecture because security requirements take precedence over engineering and financial considerations.",
+      "Organize a cross-functional workshop to evaluate architectural options against business goals, security, availability, operational responsibilities, and cost. Document trade-offs and agree on measurable acceptance criteria.",
+      "Build a Cloud Run proof of concept and present the results to executives, allowing technical evidence to determine the final architecture.",
+      "Escalate the disagreement to the executive sponsor and ask them to select one team's recommendation."
+    ],
+    "answer": 1,
+    "explanation": "A Professional Cloud Architect facilitates stakeholder alignment by bringing engineering, security, finance, and business stakeholders together to evaluate trade-offs against shared business goals, security/availability/cost requirements, and measurable acceptance criteria before locking in a design."
+  },
+  {
+    "id": 33,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail is a global retailer modernizing its e-commerce platform on Google Cloud. The company operates customer-facing applications and supporting backend services that process product catalog updates, inventory synchronization, and order-related analytics. As part of its modernization strategy, Cymbal Retail wants to optimize infrastructure costs without compromising the availability of its customer-facing services. Some backend processing tasks are asynchronous and can tolerate interruptions, provided that unfinished work can be retried. Which approach should you recommend to optimize compute provisioning for Cymbal Retail?",
+    "options": [
+      "Run customer-facing services on standard Compute Engine VMs and deploy fault-tolerant asynchronous processing workers on Spot VMs, using durable queues and retry mechanisms to handle interruptions.",
+      "Deploy customer-facing application instances and asynchronous backend processing workers on Spot VMs, using managed instance groups to replace interrupted instances.",
+      "Deploy all workloads on standard Compute Engine VMs and use autoscaling managed instance groups to dynamically adjust capacity based on demand.",
+      "Run customer-facing services on Spot VMs and asynchronous processing workers on standard Compute Engine VMs to ensure that background processing is never interrupted."
+    ],
+    "answer": 0,
+    "explanation": "Spot VMs offer steep discounts for fault-tolerant, interruptible batch/asynchronous workers paired with durable queues and retries, while keeping customer-facing services on standard capacity preserves availability without preemption disruptions."
+  },
+  {
+    "id": 34,
+    "case_study": null,
+    "question": "An e-commerce company runs a customer-facing application on GKE across multiple zones in one region, with Cloud SQL and Memorystore for Redis. A recent node failure caused application pods to become unavailable and disrupted service. Management wants regular resilience testing to verify recovery without unnecessarily impacting customers. What should you recommend?",
+    "options": [
+      "Use Cloud Monitoring uptime checks and alerts to detect failures without deliberately introducing faults.",
+      "Deploy a second GKE cluster in another region and perform manual failover tests annually.",
+      "Schedule production-wide chaos experiments that shut down all GKE nodes simultaneously to verify automatic recovery.",
+      "Run controlled chaos experiments that terminate selected GKE pods and nodes, starting in staging and gradually introducing scoped production tests with monitoring and abort conditions."
+    ],
+    "answer": 3,
+    "explanation": "Controlled chaos engineering\u2014starting in staging and progressing to narrowly scoped production experiments with observability and automated abort thresholds\u2014safely validates pod scheduling, PDBs, and node recovery without causing unnecessary customer impact."
+  },
+  {
+    "id": 35,
+    "case_study": null,
+    "question": "A financial services company runs a transaction processing application on GKE in one Google Cloud region, with Cloud SQL for PostgreSQL as its database. The business requires protection against regional outages, with an RTO of 15 minutes and an RPO of 5 minutes. It wants to minimize operational overhead without maintaining a permanently active application environment in a second region. What should you do to meet these requirements?",
+    "options": [
+      "Schedule GKE and Cloud SQL backups to a multi-region Cloud Storage bucket and restore the infrastructure in another region using Terraform.",
+      "Deploy a second regional GKE cluster, configure Cloud SQL cross-region read replicas with automated failover, and use Cloud DNS to redirect traffic during an outage.",
+      "Deploy a single regional GKE cluster with node pools across zones and enable Cloud SQL high availability in the primary region.",
+      "Use Google Cloud Backup and DR for daily backups and configure automated restoration in a secondary region."
+    ],
+    "answer": 1,
+    "explanation": "To achieve RPO < 5 minutes and RTO < 15 minutes across a regional outage without running full active-active capacity in both regions, a secondary GKE cluster with cross-region Cloud SQL replication/read replicas and DNS/traffic cutover enables rapid recovery while keeping ongoing operational overhead reasonable."
+  },
+  {
+    "id": 36,
+    "case_study": null,
+    "question": "A financial services company is migrating its customer-facing microservices to Google Kubernetes Engine (GKE). It needs consistent infrastructure across development, staging, and production while minimizing configuration drift and manual deployments. All production infrastructure changes must be version-controlled and reviewed before implementation. What should you recommend to ensure consistent, repeatable infrastructure deployments while minimizing operational overhead?",
+    "options": [
+      "Use Google Cloud Config Controller to synchronize infrastructure from a central repository without requiring production approval.",
+      "Create separate infrastructure configurations for each environment and use manually executed gcloud CLI scripts to deploy changes.",
+      "Use Terraform for infrastructure as code, store configurations in version control, and implement automated deployment pipelines with production approval gates.",
+      "Use Deployment Manager templates and allow operations engineers to make environment-specific changes manually through the Google Cloud console."
+    ],
+    "answer": 2,
+    "explanation": "Infrastructure as Code with Terraform stored in version control and applied through automated pipelines with review and production approval gates prevents manual drift, ensures environment consistency, and enforces change governance."
+  },
+  {
+    "id": 37,
+    "case_study": null,
+    "question": "A financial services company plans to migrate 250 Windows Server VMs and 80 SQL Server databases to Google Cloud. It has existing Microsoft licenses under an Enterprise Agreement with Software Assurance and wants to minimize additional licensing costs. The architecture team must compare migration options and document the total cost of ownership (TCO). What should the Professional Cloud Architect do?",
+    "options": [
+      "Assess existing Microsoft licenses, verify BYOL and license mobility eligibility, and compare the TCO of BYOL with license-included Compute Engine configurations.",
+      "Replace all Windows Server workloads with Container-Optimized OS and migrate databases to Cloud SQL, regardless of application compatibility.",
+      "Migrate all workloads to Compute Engine using on-demand pricing, assuming Windows Server and SQL Server licenses are automatically included.",
+      "Purchase new Microsoft licenses through Google Cloud Marketplace because existing Enterprise Agreement licenses cannot be transferred to the cloud."
+    ],
+    "answer": 0,
+    "explanation": "Evaluating existing Microsoft EA/Software Assurance terms for Bring Your Own License (BYOL) and License Mobility, and comparing BYOL TCO against license-included Compute Engine pricing (and CUDs), ensures accurate cost modeling and avoids overpaying or violating licensing terms."
+  },
+  {
+    "id": 38,
+    "case_study": null,
+    "question": "A financial services company runs a Java application on on-premises virtual machines with a relational database. It expects unpredictable traffic growth and wants to modernize its architecture while reducing infrastructure management. Future application components should scale independently. What architecture should the company adopt?",
+    "options": [
+      "Deploy the entire application and database on GKE Standard.",
+      "Refactor the application into independent services, deploy stateless components on Cloud Run, and migrate the database to Cloud SQL.",
+      "Migrate all components to Compute Engine and manage the database on virtual machines.",
+      "Keep the application on-premises and use Cloud VPN to connect it to additional Compute Engine instances."
+    ],
+    "answer": 1,
+    "explanation": "Breaking the workload into independent services, hosting stateless components on Cloud Run for automatic scaling and low management overhead, and using managed Cloud SQL for relational data modernizes the platform while supporting independent scaling."
+  },
+  {
+    "id": 39,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare is a healthcare technology provider that manages electronic health records and supports healthcare organizations. For this question, assume the company needs to store clinical document exports and related files in Google Cloud Storage. These files contain sensitive patient information, and the security team requires encryption using customer-managed encryption keys (CMEK), centralized access management, and protection against accidental public exposure. The architecture should minimize administrative overhead while supporting enterprise security requirements. Which approach should you recommend to configure the storage system?",
+    "options": [
+      "Create a Cloud Storage bucket with CMEK using Cloud KMS, enable uniform bucket-level access, enforce Public Access Prevention, and grant access through IAM roles with least privilege.",
+      "Deploy a Filestore instance, configure NFS permissions for application servers, and rely on the default encryption provided by Google Cloud.",
+      "Create a Cloud Storage bucket using Google-managed encryption keys, enable Object Versioning, and grant individual users access through object-level ACLs.",
+      "Store the clinical documents on Persistent Disk volumes attached to Compute Engine instances, encrypt the disks using customer-managed keys, and configure scheduled snapshots for backup."
+    ],
+    "answer": 0,
+    "explanation": "Configuring a Cloud Storage bucket with Cloud KMS CMEK satisfies customer-managed encryption requirements, uniform bucket-level access centralizes IAM permissions, Public Access Prevention blocks public exposure, and least-privilege IAM roles minimize administrative overhead."
+  },
+  {
+    "id": 40,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare is a healthcare provider modernizing its infrastructure on Google Cloud. The organization handles sensitive patient information and must maintain strict security and regulatory controls. Its cloud architecture needs to support multiple application teams while ensuring that security policies are consistently enforced across projects. Assume the organization wants centralized control over permitted resource configurations while allowing application teams to manage their own workloads. You must recommend a resource hierarchy that allows EHR Healthcare to enforce compliance requirements centrally without requiring the security team to administer every individual project. Which approach should you recommend?",
+    "options": [
+      "Create a single organization and place all healthcare application projects in one shared project. Use individual service accounts and IAM conditions to isolate workloads and enforce compliance requirements.",
+      "Create a single organization with application-specific folders, but configure all security constraints individually in each project. Allow application teams to modify these constraints when deploying new workloads.",
+      "Create separate Google Cloud organizations for each application team, configure security policies independently, and use Cloud Identity groups to synchronize user access across organizations.",
+      "Create a single organization with a dedicated folder for each application team. Apply Organization Policy constraints at the organization level to restrict noncompliant resource configurations, and delegate project-level IAM administration to application teams."
+    ],
+    "answer": 3,
+    "explanation": "In Google Cloud's resource hierarchy, Organization Policies set at the organization level are inherited downward across folders and projects so noncompliant configurations cannot be bypassed, while folders group team projects and allow delegating project-level IAM administration without central security micromanaging every project."
+  },
+  {
+    "id": 41,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare is modernizing its healthcare IT infrastructure on Google Cloud. Remote employees need access to applications containing sensitive patient information from different locations and devices. The security team wants Zero Trust access based on user identity and device posture while preventing patient data exfiltration through browser activities. Which approach should you recommend to enforce context-aware access and protect patient data without requiring traditional VPN connectivity?",
+    "options": [
+      "Deploy Chrome Enterprise Premium, configure Context-Aware Access based on user identity and device security posture, and enforce browser-based DLP policies to restrict sensitive data transfers.",
+      "Enable IAP for all healthcare applications and grant access to every authenticated employee through one Google Group, relying on application controls to prevent data exfiltration.",
+      "Deploy Cloud IDS to inspect remote traffic, use Cloud Armor to block suspicious requests, and configure Security Command Center to monitor data exposure.",
+      "Deploy Cloud VPN for all remote users, authenticate through Cloud Identity, and use VPC firewall rules to restrict application access."
+    ],
+    "answer": 0,
+    "explanation": "Chrome Enterprise Premium with Context-Aware Access evaluates both user identity and device posture for Zero Trust access without a traditional VPN, while browser-level DLP/data controls help prevent sensitive patient data exfiltration in the browser."
+  },
+  {
+    "id": 42,
+    "case_study": null,
+    "question": "An enterprise is migrating a mission-critical application from on-premises infrastructure to Google Cloud, with components remaining on-premises and others running on GKE and Cloud Run. The application processes regulated transactions, requiring alerts for outages, unusual error rates, and performance degradation across both environments. Production notifications must reach only authorized operations personnel, while the solution must minimize management overhead and monitoring costs. Which approach best satisfies these requirements?",
+    "options": [
+      "Export all logs from both environments to BigQuery using Cloud Logging sinks, then run scheduled SQL queries every five minutes to detect outages and email administrators.",
+      "Create separate Cloud Monitoring workspaces and infrastructure-based alerting policies for each application component, using Pub/Sub and Cloud Run functions for custom notifications and escalation.",
+      "Deploy self-managed Prometheus and Grafana in Google Cloud, install exporters across both environments, and configure custom alerts with email notifications to all engineering teams.",
+      "Use Google Cloud Observability with centralized Cloud Monitoring, integrate GKE, Cloud Run, and supported on-premises workloads, and configure centralized SLI-based alerting policies. Restrict access through IAM and use authorized notification channels for production incidents."
+    ],
+    "answer": 3,
+    "explanation": "Google Cloud Observability (Cloud Monitoring) unifies telemetry across GKE, Cloud Run, and supported on-premises workloads with SLI-based alerting on availability, errors, and latency, uses IAM to control access, and routes alerts through authorized notification channels with low management overhead."
+  },
+  {
+    "id": 43,
+    "case_study": null,
+    "question": "A financial services company is building a transaction processing platform on Google Cloud. The application generates millions of small transaction records daily, which must be stored with low-latency access for real-time queries and retained for seven years to meet regulatory requirements. Historical records are accessed infrequently but must remain available for occasional audits. The company wants to minimize storage costs while avoiding unnecessary data movement and application changes. What should you recommend for allocating data across Google Cloud storage systems?",
+    "options": [
+      "Store all transaction records in Cloud SQL because it provides relational querying, automated backups, and long-term data retention.",
+      "Store recent transaction records in Memorystore and periodically move them to Persistent Disk for long-term retention.",
+      "Store all transaction records in Filestore and use snapshots to maintain historical versions for regulatory audits.",
+      "Store recent transaction records in Bigtable for low-latency access and export older records to Cloud Storage using lifecycle management to transition them to lower-cost storage classes."
+    ],
+    "answer": 3,
+    "explanation": "Bigtable delivers single-digit-millisecond low-latency access for high-volume key-value/time-series transaction records, while exporting aged data to Cloud Storage with lifecycle rules transitioning objects to Nearline/Coldline/Archive minimizes seven-year retention costs."
+  },
+  {
+    "id": 44,
+    "case_study": null,
+    "question": "FinTrust, a financial services company, is migrating customer-facing applications to Google Cloud. It uses separate development, staging, and production projects and requires consistent infrastructure configurations. All infrastructure changes must be version-controlled, reviewed, and auditable. The engineering team also wants to prevent configuration drift while supporting environment-specific settings such as machine types, network ranges, and scaling parameters. What should you recommend to implement a scalable and maintainable IaC strategy?",
+    "options": [
+      "Use one Terraform configuration for all environments and manually change variables before each deployment.",
+      "Use Deployment Manager templates and manually deploy infrastructure through the Google Cloud console.",
+      "Develop reusable Terraform modules, store configurations in version control, and use environment-specific configurations with automated plan reviews before applying changes.",
+      "Separate Terraform configurations for each environment, manually copying resource definitions and applying changes independently."
+    ],
+    "answer": 2,
+    "explanation": "Reusable Terraform modules in version control with environment-specific variable/config files and automated `terraform plan` reviews in CI/CD ensure consistency, auditability, environment parameterization, and drift prevention without manual console steps or copy-pasted code."
+  },
+  {
+    "id": 45,
+    "case_study": null,
+    "question": "A media company is migrating its video intelligence platform to Google Cloud. The platform uses deep learning models to analyze thousands of hours of video daily, and inference latency must remain below 100 milliseconds for interactive applications. The company has determined that GPU acceleration is necessary and wants to minimize infrastructure management overhead. Its batch video-processing workloads can tolerate interruptions, but its interactive inference service must remain continuously available. The architecture must also support scaling independently for the two workload types. Which approach should you recommend to achieve the best balance of performance, availability, and cost efficiency?",
+    "options": [
+      "Deploy both interactive inference and batch processing on standard Compute Engine VMs with attached GPUs, using managed instance groups and autoscaling to handle varying demand.",
+      "Deploy interactive inference on Compute Engine VMs with GPUs in a managed instance group, and run batch processing on Spot VMs with GPUs, using checkpointing and automatic recovery.",
+      "Deploy interactive inference on Cloud Run with CPU-only instances and run batch processing on standard Compute Engine VMs with GPUs, using autoscaling for both workloads.",
+      "Deploy both workloads on Spot VMs with GPUs, using regional managed instance groups to automatically replace interrupted instances and maintain availability."
+    ],
+    "answer": 1,
+    "explanation": "Interactive inference requiring <100 ms latency and continuous availability should run on non-preemptible GPU instances in a MIG with autoscaling, while interruptible batch video processing can leverage discounted GPU Spot VMs with checkpointing and retries\u2014scaling each workload independently and cost-effectively."
+  },
+  {
+    "id": 46,
+    "case_study": null,
+    "question": "A global e-commerce company runs applications on Cloud Run and GKE across multiple Google Cloud projects. Its centralized operations team must detect degradation, investigate historical errors, and correlate incidents with infrastructure changes and application releases. The company has a limited budget, wants to avoid maintaining additional monitoring infrastructure, and needs developers to troubleshoot issues without excessive permissions. Which approach best meets these requirements while minimizing operational overhead?",
+    "options": [
+      "Configure independent Cloud Monitoring dashboards in each project and rely on developers to investigate incidents individually using email notifications.",
+      "Export all telemetry to BigQuery, build Looker dashboards, and schedule SQL queries every hour to detect service degradation.",
+      "Use Google Cloud Observability with centralized Cloud Logging and Cloud Monitoring, route logs to a central project where appropriate, configure alerting policies and dashboards, and grant developers scoped IAM permissions.",
+      "Deploy a self-managed Prometheus, Grafana, and Elasticsearch stack on Compute Engine, configure agents on every workload, and grant developers administrative access."
+    ],
+    "answer": 2,
+    "explanation": "Google Cloud Observability provides managed logging, metrics, alerting, and release/change correlation across Cloud Run and GKE without maintaining self-hosted monitoring stacks, while centralized log routing and scoped IAM roles let ops and developers investigate safely."
+  },
+  {
+    "id": 47,
+    "case_study": null,
+    "question": "A financial services company operates workloads in two separate Google Cloud VPC networks managed by different teams. Transaction-processing applications must privately access selected analytics services. The networks have overlapping IP ranges, and the company wants secure connectivity with minimal operational overhead. What should you recommend?",
+    "options": [
+      "Configure Cloud NAT in both networks to enable secure communication over HTTPS.",
+      "Deploy Network Connectivity Center with VPC spokes and use Private Service Connect to expose selected services privately.",
+      "Configure VPC Network Peering between the networks and use Cloud VPN as a backup.",
+      "Deploy Cloud VPN tunnels between the networks and configure static routes."
+    ],
+    "answer": 1,
+    "explanation": "VPC Network Peering does not support overlapping subnet IP ranges. Private Service Connect exposes specific services privately across VPCs even when IP ranges overlap, and Network Connectivity Center helps manage hub-and-spoke connectivity cleanly with minimal operational overhead."
+  },
+  {
+    "id": 48,
+    "case_study": null,
+    "question": "A global e-commerce company runs its order management platform on Cloud SQL for PostgreSQL. It requires an RPO of 15 minutes and an RTO of 4 hours, including recovery from a regional outage. Backups must remain protected against deletion or modification by compromised production administrators for at least 90 days. The company prefers managed services and wants to minimize operational overhead. Which approach best satisfies the company's recovery, security, and cost requirements?",
+    "options": [
+      "Deploy a self-managed backup appliance on Compute Engine, schedule database exports every 15 minutes, and store backups on Persistent Disk snapshots in the primary region.",
+      "Configure Cloud SQL high availability, automated backups, and a same-region read replica to handle database failures and ransomware recovery.",
+      "Enable Cloud SQL automated backups and point-in-time recovery, configure a cross-region read replica, and export backups to a standard Cloud Storage bucket with a 90-day lifecycle policy.",
+      "Enable Cloud SQL automated backups and point-in-time recovery, configure a cross-region read replica, and use Backup and DR backup vault storage with enforced retention for immutable recovery copies."
+    ],
+    "answer": 3,
+    "explanation": "Cloud SQL automated backups with PITR meet the 15-minute RPO and 4-hour RTO (including regional recovery with a cross-region replica/DR plan), while Backup and DR vault storage with enforced retention provides immutable backup copies protected from deletion/modification by compromised admins for 90 days."
+  },
+  {
+    "id": 49,
+    "case_study": null,
+    "question": "A regional retailer wants to build a customer insights platform combining data from Cloud SQL, point-of-sale systems, and website interactions. Business analysts need to run complex SQL queries to generate customer segments and personalized promotions, with data refreshed hourly. The solution must launch within three months without affecting transactional workloads or introducing significant infrastructure management. What should you recommend?",
+    "options": [
+      "Use BigQuery as the analytical data warehouse and managed data ingestion pipelines to consolidate data from all sources.",
+      "Deploy a self-managed Apache Spark cluster on Compute Engine to process customer data and build a custom reporting application.",
+      "Scale the existing Cloud SQL instance and add read replicas to support analytical queries.",
+      "Migrate the transactional database to Bigtable and use its native querying capabilities for customer analytics."
+    ],
+    "answer": 0,
+    "explanation": "BigQuery is a serverless data warehouse built for complex analytical SQL queries across consolidated datasets with hourly ingestion pipelines, isolating analytics from transactional OLTP systems and launching quickly with minimal infrastructure management."
+  },
+  {
+    "id": 50,
+    "case_study": null,
+    "question": "A financial services company is migrating its transaction platform to Google Cloud. The application must handle unpredictable traffic, provide multi-region availability, and minimize operational overhead. It consists of stateless frontend services and a relational database requiring strongly consistent transactions. What architecture should you recommend?",
+    "options": [
+      "Deploy frontend services on single-region Cloud Run and use Cloud SQL automated backups.",
+      "Deploy the entire application and database on multi-region GKE Standard using StatefulSets.",
+      "Deploy frontend services on multi-region Cloud Run services behind a global external Application Load Balancer. Use Cloud SQL with regional high availability and cross-region disaster recovery.",
+      "Deploy frontend services on Compute Engine managed instance groups across multiple zones and use Cloud SQL with regional high availability."
+    ],
+    "answer": 2,
+    "explanation": "Deploying stateless frontends on multi-region Cloud Run behind a global external Application Load Balancer handles unpredictable traffic across regions with low overhead, while Cloud SQL with regional HA and cross-region DR supports relational transactions and regional resilience."
+  },
+  {
+    "id": 51,
+    "case_study": null,
+    "question": "A global media company operates several hundred Compute Engine virtual machines across multiple Google Cloud projects and environments. Development, testing, and production environments must use consistent infrastructure configurations, and all infrastructure changes must be reviewed and version-controlled. The operations team currently provisions resources manually, resulting in configuration drift and inconsistent deployments. The company wants to standardize provisioning while minimizing ongoing operational overhead. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Use Terraform to define infrastructure as code, store configuration files in a version control system, and implement automated deployment pipelines that apply reviewed changes across environments.",
+      "Use Google Cloud Monitoring alerting policies to detect configuration differences and automatically recreate resources when drift is identified.",
+      "Use startup scripts on each Compute Engine instance to provision infrastructure and configure resources whenever a VM starts.",
+      "Use custom scripts executed through SSH to provision resources independently in each project, maintaining separate configuration files for each environment."
+    ],
+    "answer": 0,
+    "explanation": "Defining Compute Engine and project infrastructure in Terraform, storing it in version control for peer review, and applying changes via automated pipelines standardizes provisioning across environments and prevents manual drift."
+  },
+  {
+    "id": 52,
+    "case_study": null,
+    "question": "A financial services company is migrating customer-facing applications to Google Cloud. It processes sensitive financial data subject to different regional data residency requirements. The company wants to isolate development, testing, and production environments while enforcing least-privilege access and centralized security policies. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Create separate projects for each environment, organize them under a resource hierarchy, enforce organization policies, apply least-privilege IAM roles, and use VPC Service Controls where appropriate.",
+      "Create separate VPCs within one project and use Cloud NAT to prevent developers from accessing production databases.",
+      "Deploy all workloads in one project, use labels to distinguish environments, and grant developers the Editor role.",
+      "Create separate Google Cloud organizations for each environment and implement custom authentication services to manage developer access."
+    ],
+    "answer": 0,
+    "explanation": "Isolating dev, test, and prod into separate Google Cloud projects under a clean folder/org hierarchy\u2014paired with Organization Policies (such as resource location constraints), least-privilege IAM, and VPC Service Controls\u2014provides strong isolation and centralized governance."
+  },
+  {
+    "id": 53,
+    "case_study": null,
+    "question": "A financial services company is migrating several terabytes of on-premises PostgreSQL data to Cloud SQL. Its applications must remain operational during migration, with minimal downtime and consistent data. The company wants a managed solution that avoids custom replication infrastructure and provides migration progress visibility. What should you recommend?",
+    "options": [
+      "Use Database Migration Service for the initial data load and continuous replication until cutover.",
+      "Use Storage Transfer Service to transfer PostgreSQL database files directly into Cloud SQL.",
+      "Export databases to Cloud Storage using scheduled scripts and import them during a maintenance window.",
+      "Deploy PostgreSQL on Compute Engine and configure custom logical replication scripts."
+    ],
+    "answer": 0,
+    "explanation": "Database Migration Service (DMS) handles initial snapshot loading and continuous replication from PostgreSQL to Cloud SQL with built-in monitoring and minimal cutover downtime, without requiring custom replication scripts."
+  },
+  {
+    "id": 54,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare is modernizing its healthcare applications on Google Cloud. Because it processes sensitive healthcare information, security and auditability are critical. Developers need programmatic API access from local workstations, but the security team prohibits downloading or storing long-lived service account keys. Which approach should the architect recommend?",
+    "options": [
+      "Use Application Default Credentials (ADC) with service account impersonation, granting developers Service Account Token Creator on dedicated service accounts with narrowly scoped IAM permissions.",
+      "Create a shared development service account and distribute its credentials through Secret Manager, rotating them every 30 days.",
+      "Create individual service accounts, generate JSON keys, and store them in an encrypted secrets management solution.",
+      "Grant developers Project Editor and authenticate applications using personal Google account credentials."
+    ],
+    "answer": 0,
+    "explanation": "Service account impersonation via Application Default Credentials (`gcloud auth application-default login --impersonate-service-account=...`) issues short-lived credentials without creating or downloading static JSON keys, while preserving audit logs and least-privilege scopes."
+  },
+  {
+    "id": 55,
+    "case_study": null,
+    "question": "StreamVision runs a video processing platform on GKE, Cloud Storage, and Cloud SQL. Customer demand is growing, and the company plans to introduce generative AI for automated video metadata generation. It wants to improve scalability and reduce operational overhead without redesigning the entire platform. What should the Professional Cloud Architect recommend to identify and prioritize future improvements?",
+    "options": [
+      "Replace GKE with Compute Engine VMs and use custom scripts for workload scaling.",
+      "Migrate the entire platform to Cloud Run, replace Cloud SQL with Firestore, and introduce AI processing across all workloads.",
+      "Increase GKE node capacity and add Cloud SQL read replicas without reviewing workload utilization.",
+      "Use Well-Architected Framework assessments, Cloud Monitoring metrics, and cost analysis to identify improvements, while evaluating managed services such as Cloud Run and Vertex AI."
+    ],
+    "answer": 3,
+    "explanation": "A structured review using Google Cloud's Well-Architected Framework, Cloud Monitoring telemetry, and cost analysis identifies real bottlenecks and priorities, allowing targeted adoption of managed services like Vertex AI and Cloud Run without an unnecessary full-platform rewrite."
+  },
+  {
+    "id": 56,
+    "case_study": null,
+    "question": "A media company wants to build an AI-powered content discovery platform using Gemini to summarize transcripts and answer questions about its media library. Traffic fluctuates significantly during live events. The company wants automatic scaling, minimal infrastructure management, and the ability to upgrade models easily. What should the Professional Cloud Architect recommend?",
+    "options": [
+      "Use Gemini models through Vertex AI, host the application on Cloud Run, and use managed services for data retrieval.",
+      "Deploy a custom TensorFlow model on Vertex AI custom prediction infrastructure and process requests using Cloud Run functions.",
+      "Deploy open-source LLMs on GPU-enabled Compute Engine instances and configure managed instance groups.",
+      "Deploy Gemini models on GKE using GPU-enabled node pools and Horizontal Pod Autoscaling."
+    ],
+    "answer": 0,
+    "explanation": "Accessing Gemini via Vertex AI provides a managed API with easy model version upgrades and no GPU cluster management, while Cloud Run automatically scales the application across live-event traffic spikes with minimal operational overhead."
+  },
+  {
+    "id": 57,
+    "case_study": null,
+    "question": "A financial analytics company runs a customer-facing application on Google Kubernetes Engine (GKE). The application consists of several microservices, but some services process asynchronous tasks with highly variable workloads, resulting in significant infrastructure costs during periods of low activity. The development team wants to improve scalability and reduce operational overhead while retaining Kubernetes for services that require advanced orchestration and persistent connections. The company expects traffic to grow significantly over the next two years. What should the Professional Cloud Architect recommend to improve the architecture while supporting the company's long-term technology strategy?",
+    "options": [
+      "Migrate all microservices to Compute Engine managed instance groups and implement custom autoscaling scripts to optimize resource utilization.",
+      "Evaluate Cloud Run for stateless, event-driven microservices while retaining GKE for workloads that require Kubernetes-specific capabilities.",
+      "Migrate all microservices to GKE Autopilot and configure minimum replica counts to ensure consistent application availability.",
+      "Move all asynchronous processing to Cloud Functions and replace the existing application architecture with a fully serverless design."
+    ],
+    "answer": 1,
+    "explanation": "Offloading stateless, variable, or event-driven microservices to Cloud Run reduces idle cost and operational overhead while keeping GKE for workloads that genuinely depend on Kubernetes orchestration or persistent connections."
+  },
+  {
+    "id": 58,
+    "case_study": null,
+    "question": "A logistics company runs a 12-year-old shipment tracking application on-premises. The application is expensive to maintain and depends on a proprietary database. The company plans to migrate to Google Cloud within six months and reduce operational overhead. A commercial SaaS platform provides most required functionality, but some business-specific workflows are missing. What should the company do to minimize migration complexity and long-term costs?",
+    "options": [
+      "Adopt the SaaS platform for standard functionality and build custom integrations for missing workflows using Cloud Run.",
+      "Rewrite the entire application as microservices on Google Kubernetes Engine.",
+      "Rehost the entire application on Compute Engine and retain the proprietary database.",
+      "Migrate the application to Cloud Run and replace the database with Cloud SQL."
+    ],
+    "answer": 0,
+    "explanation": "Adopting the commercial SaaS platform for standard shipment tracking eliminates maintenance of legacy/proprietary software within a six-month window, while Cloud Run lets you build lightweight, scalable custom extensions/integrations for missing workflows."
+  },
+  {
+    "id": 59,
+    "case_study": null,
+    "question": "A financial services company is migrating its customer transaction platform to Google Cloud. The application runs on Cloud Run and stores transaction records in Cloud SQL for PostgreSQL and customer documents in Cloud Storage. The company's security policy requires encryption at rest using encryption keys that the company controls, including the ability to disable or rotate keys independently of application deployments. The security team also wants to minimize operational overhead while maintaining centralized key administration and auditability. What should you recommend to meet the company's security requirements with the least operational overhead?",
+    "options": [
+      "Use Cloud Key Management Service (Cloud KMS) with customer-managed encryption keys (CMEK) for Cloud SQL and Cloud Storage, and configure key rotation policies and IAM permissions for key administrators.",
+      "Deploy a self-managed HashiCorp Vault cluster on Compute Engine to generate, distribute, rotate, and manage encryption keys for all Google Cloud services.",
+      "Generate encryption keys within the Cloud Run application, store them as environment variables, and implement application-level encryption before writing data to Cloud SQL and Cloud Storage.",
+      "Use Google-managed encryption keys for Cloud SQL and Cloud Storage, and enable Cloud Audit Logs to monitor encryption-related operations."
+    ],
+    "answer": 0,
+    "explanation": "Cloud KMS CMEK integrates natively with Cloud SQL and Cloud Storage, supports centralized IAM administration, audit logging, and key rotation/disabling independent of application deployments, and avoids running self-managed key infrastructure."
+  },
+  {
+    "id": 60,
+    "case_study": null,
+    "question": "A financial services company runs a transaction processing application on GKE in one region, using Cloud SQL for PostgreSQL and Cloud Storage for transaction documents. It must recover from a regional outage with an RPO of 15 minutes and an RTO of 2 hours. Management wants to minimize ongoing costs while ensuring fast recovery. What should you recommend to meet the recovery requirements while minimizing costs and operational overhead?",
+    "options": [
+      "Deploy fully provisioned GKE and Cloud SQL environments in a second region, continuously synchronize data, and distribute traffic across both regions.",
+      "Deploy a secondary GKE cluster with Cloud SQL read replicas, but do not replicate Cloud Storage documents because they can be regenerated.",
+      "Configure cross-region Cloud SQL backups, Cloud Storage dual-region replication, and Terraform to recreate the application environment in the secondary region when needed.",
+      "Use Cloud SQL automated backups in the primary region, export Cloud Storage documents every 24 hours, and recreate the infrastructure using Terraform after a disaster."
+    ],
+    "answer": 2,
+    "explanation": "Cross-region Cloud SQL backups/PITR and dual-region Cloud Storage replication protect data across regional failures with low RPO without paying for a duplicate full-time cluster, while Terraform enables reproducible recovery in the secondary region within a 2-hour RTO."
+  },
+  {
+    "id": 61,
+    "case_study": "Altostrat Media",
+    "question": "Altostrat Media operates a media platform using GKE for its application workloads, Cloud Storage for its extensive media library, BigQuery for analytics, and Cloud Run functions for event-driven processing. The company also maintains legacy on-premises systems for content ingestion and archival. As part of its modernization initiative, Altostrat wants to transfer large volumes of existing media files from its on-premises file systems to Cloud Storage. The migration must support recurring incremental transfers while ensuring that data migration does not saturate the corporate network or disrupt existing content ingestion operations. Which approach should you recommend to implement the data transfer with minimal operational overhead while protecting existing network performance?",
+    "options": [
+      "Use BigQuery Data Transfer Service to replicate the media files directly from the on-premises file systems into Cloud Storage, scheduling transfers during business hours.",
+      "Develop a custom application using Cloud Run functions to periodically scan the on-premises file systems and upload all files directly to Cloud Storage.",
+      "Deploy Storage Transfer Service agents on multiple Linux virtual machines, configure an agent pool bandwidth limit, and schedule recurring incremental transfers to Cloud Storage.",
+      "Deploy Compute Engine virtual machines in Google Cloud, mount the on-premises file systems through Cloud VPN, and implement parallel gsutil processes to transfer the entire media library."
+    ],
+    "answer": 2,
+    "explanation": "Storage Transfer Service with on-premises transfer agents supports recurring incremental transfers of large file sets to Cloud Storage and includes agent pool bandwidth throttling so transfers don't saturate corporate bandwidth or disrupt ingestion."
+  },
+  {
+    "id": 62,
+    "case_study": null,
+    "question": "A financial analytics company is developing an application that uses Cloud Bigtable to store high-volume trading data. Developers need to run integration tests locally without cloud costs or internet access. The application uses Cloud Bigtable client libraries, and the team must test table creation, data insertion, and read operations while managing production infrastructure separately. What should you recommend to meet these requirements while minimizing operational overhead?",
+    "options": [
+      "Deploy a Bigtable-compatible database on Compute Engine and configure applications to connect through a private IP address.",
+      "Use BigQuery as a local substitute for Cloud Bigtable and migrate queries before production deployment.",
+      "Deploy a small Cloud Bigtable instance in a development project and require developers to connect using their individual Google Cloud credentials.",
+      "Run the Cloud Bigtable Emulator locally using the Google Cloud CLI or Docker, configure BIGTABLE_EMULATOR_HOST, and validate instance and cluster provisioning separately in Google Cloud."
+    ],
+    "answer": 3,
+    "explanation": "The official Cloud Bigtable Emulator runs locally via gcloud or Docker with `BIGTABLE_EMULATOR_HOST` so developers can run local integration tests without cloud billing or network connectivity, while keeping real cluster/node provisioning separate."
+  },
+  {
+    "id": 63,
+    "case_study": null,
+    "question": "A multinational enterprise operates several Google Cloud projects containing production workloads and sensitive customer data. Its security team has identified excessive standing administrative permissions: developers and operations engineers retain elevated access even when they are not performing maintenance activities. The company wants to introduce just-in-time privileged access, requiring authorized approval before engineers receive elevated permissions, with automatic expiration and an auditable record of every access grant. The security team also wants to avoid building and maintaining a custom access-management workflow. Which approach should you recommend to meet these requirements while minimizing operational overhead?",
+    "options": [
+      "Require developers to impersonate a privileged service account using the Service Account Token Creator role, and configure Cloud Scheduler to periodically revoke and recreate the service account's IAM bindings.",
+      "Implement Google Cloud Privileged Access Manager (PAM), configure eligible IAM roles with appropriate access durations and approval requirements, and define authorized personnel who can approve elevation requests.",
+      "Create a dedicated emergency-access Google Group, configure time-based IAM Conditions on its project-level role bindings, and require engineers to submit access requests through an internal ticketing system.",
+      "Create custom IAM roles with only the required production permissions, assign them to all developers, and use Cloud Audit Logs to detect and investigate unauthorized access."
+    ],
+    "answer": 1,
+    "explanation": "Google Cloud Privileged Access Manager (PAM) provides built-in just-in-time elevation with configurable durations, approval workflows, automatic expiration, and audit logs\u2014eliminating standing privileges and custom workflow maintenance."
+  },
+  {
+    "id": 64,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare is a healthcare organization that manages sensitive patient information and must maintain strong data protection and security controls. For this scenario, assume the organization stores patient documents and medical imaging files in Cloud Storage and must preserve certain records for a legally mandated retention period. The security team is concerned that ransomware or a compromised administrator account could delete or modify stored records. The organization wants a managed solution that prevents premature deletion, supports recovery, and minimizes custom backup scripts. Which approach should you recommend to protect the organization's Cloud Storage data against accidental deletion and malicious modification?",
+    "options": [
+      "Create a separate backup bucket, configure a retention policy, lock the bucket's retention policy using Bucket Lock, and restrict access to the backup bucket through IAM.",
+      "Configure Cloud Storage dual-region replication and rely on replication to protect against ransomware and accidental deletion.",
+      "Enable soft delete on the existing bucket and configure lifecycle rules to delete objects after the required retention period.",
+      "Enable Object Versioning on the existing bucket and grant project administrators the Storage Admin role so they can restore previous object versions when needed."
+    ],
+    "answer": 0,
+    "explanation": "Cloud Storage Bucket Lock permanently locks a retention policy so even project/bucket administrators cannot delete or overwrite objects before the retention period expires, providing strong protection against ransomware or compromised admin accounts."
+  },
+  {
+    "id": 65,
+    "case_study": "Cymbal Retail",
+    "question": "Cymbal Retail is a rapidly growing online retailer with a large and diverse product catalog. The company wants to introduce conversational commerce through AI-powered virtual agents on its website and mobile application. Customers should be able to describe their requirements in natural language and receive relevant product recommendations based on the catalog. Cymbal wants to leverage Google Cloud's managed generative AI capabilities rather than develop and maintain a custom search engine. The solution must scale with catalog growth and improve customer experience and sales conversion. Which approach should you recommend to implement Cymbal Retail's conversational product discovery solution?",
+    "options": [
+      "Deploy a custom ADK multi-agent architecture in which separate agents independently search Cloud SQL, BigQuery, and Cloud Storage. Use Pub/Sub to synchronize product information between agents.",
+      "Build a custom recommendation engine using BigQuery ML, export product embeddings to Cloud Storage, and implement a custom similarity-search API on Cloud Run functions.",
+      "Deploy a Gemini model using Agent Runtime and fine-tune it on product catalog descriptions. Store the entire catalog in the model's training dataset and periodically retrain it to incorporate new products.",
+      "Configure Agent Search with a product catalog data store, integrate its search and recommendation capabilities with a Gemini-powered conversational agent, and expose the agent through the customer-facing applications."
+    ],
+    "answer": 3,
+    "explanation": "Connecting a product catalog data store with search/recommendation capabilities to a Gemini-powered conversational agent delivers grounded, scalable natural-language product discovery without building a custom search engine or retraining a model every time catalog items change."
+  },
+  {
+    "id": 66,
+    "case_study": null,
+    "question": "A multinational enterprise operates multiple business units, each with its own Google Cloud VPC. Their networks have overlapping IP ranges, and they need private access to a centralized payment processing service hosted on GKE. The solution must avoid public internet exposure, IP address redesign, and complex network connections between VPCs. Which approach should the Professional Cloud Architect recommend?",
+    "options": [
+      "Configure Cloud VPN tunnels between all VPCs and use Cloud Router for dynamic route exchange.",
+      "Deploy a global external Application Load Balancer with Cloud Armor and let business units access the service through its public HTTPS endpoint.",
+      "Establish VPC Network Peering between the payment processing VPC and each business unit VPC, and configure custom routes.",
+      "Publish the payment service using a Private Service Connect service attachment backed by an internal passthrough Network Load Balancer. Allow each business unit to create its own PSC endpoint."
+    ],
+    "answer": 3,
+    "explanation": "Private Service Connect (PSC) allows a GKE-hosted service exposed behind an internal passthrough Network Load Balancer to be consumed privately by multiple VPCs via per-VPC PSC endpoints\u2014even when consumer VPCs have overlapping IP ranges and without VPC peering or IP renumbering."
+  },
+  {
+    "id": 67,
+    "case_study": null,
+    "question": "A multinational healthcare company is deploying a Gemini-powered application on Gemini Enterprise Agent Platform to process clinical documents containing PII. Regulations require PII to be removed before prompts reach the model. The company must also block prompt injection and unsafe responses, restrict access to sensitive resources, and minimize latency and operational overhead. Which architecture best satisfies these requirements?",
+    "options": [
+      "Integrate Model Armor with INSPECT_AND_BLOCK enforcement and Sensitive Data Protection detectors. Rely on Model Armor to automatically redact PII and forward sanitized prompts to Gemini. Use IAM to restrict access.",
+      "Periodically scan clinical documents in Cloud Storage with Sensitive Data Protection and remove PII. Send application prompts directly to Gemini, relying on built-in model safety filters.",
+      "Deploy Gemini models on GKE with a self-managed DLP service and custom prompt-injection detection. Use Cloud KMS to encrypt model inputs and outputs.",
+      "Use Sensitive Data Protection de-identification APIs to remove or tokenize PII before sending prompts to Gemini. Integrate Model Armor to inspect and block malicious prompts and unsafe responses. Apply least-privilege IAM and VPC Service Controls."
+    ],
+    "answer": 3,
+    "explanation": "De-identifying/tokenizing PII via Sensitive Data Protection before sending prompts to the model ensures sensitive data is stripped prior to LLM processing, while Model Armor inspects and blocks prompt injection and unsafe responses, combined with least-privilege IAM and VPC Service Controls for defense in depth."
+  },
+  {
+    "id": 68,
+    "case_study": "EHR Healthcare",
+    "question": "EHR Healthcare provides electronic health record software to healthcare organizations and currently operates workloads in multiple colocation facilities. Its existing environment includes legacy file-based and API-based integrations with insurance providers that cannot be migrated immediately. The company plans to migrate its customer-facing applications to Google Cloud but must maintain secure, high-performance connectivity between its on-premises infrastructure and Google Cloud during the transition. Which network architecture should you recommend to provide reliable, private, high-throughput connectivity while supporting business continuity during the migration?",
+    "options": [
+      "Migrate all legacy insurance provider integrations to Cloud Run functions and expose them through external HTTPS load balancers, eliminating the need for hybrid connectivity.",
+      "Use Direct Peering between the colocation facilities and Google, then configure firewall rules to allow access to the private IP addresses of Compute Engine instances.",
+      "Configure Dedicated Interconnect connections with redundant connections across separate edge availability domains and appropriate redundancy across metropolitan areas.",
+      "Configure Cloud VPN tunnels between each colocation facility and the Google Cloud VPC, using multiple tunnels to increase available bandwidth."
+    ],
+    "answer": 2,
+    "explanation": "Dedicated Interconnect with redundant connections across edge availability domains (and metro redundancy for high-availability SLAs) provides private, high-throughput hybrid connectivity between colocation facilities and Google Cloud VPCs during migration."
+  },
+  {
+    "id": 69,
+    "case_study": null,
+    "question": "A multinational enterprise is migrating a mission-critical application to Google Cloud. It uses Cloud Run, BigQuery, and Cloud Storage across multiple projects and must enforce EU data residency, customer-controlled encryption keys, and protection against data exfiltration. The security team also requires centralized governance, auditing, and minimal operational overhead. Which approach BEST meets these requirements?",
+    "options": [
+      "Use EU regions and CMEK, route all traffic through centralized network appliances, deploy self-managed firewalls, and periodically review IAM using custom scripts.",
+      "Restrict resource locations using organization policies, deploy resources in EU regions, use CMEK, configure VPC Service Controls, enforce least-privilege IAM, and enable organization-level Cloud Audit Logs.",
+      "Use EU regions, organization policies, CMEK, IAM roles, and Cloud Audit Logs without implementing additional data exfiltration controls.",
+      "Deploy resources in EU regions, use Cloud Armor, Google-managed encryption keys, and custom application-level authorization."
+    ],
+    "answer": 1,
+    "explanation": "Organization Policies enforce EU resource locations, CMEK satisfies customer-controlled encryption, VPC Service Controls create a security perimeter to prevent data exfiltration across services like Cloud Run/BigQuery/Cloud Storage, least-privilege IAM governs access, and organization-level Cloud Audit Logs provide centralized auditing."
+  },
+  {
+    "id": 70,
+    "case_study": null,
+    "question": "A retail company, ShopSphere, operates an e-commerce platform where customers upload product photographs to find visually similar products in its catalog. The company wants to automatically identify objects in uploaded images, extract any visible text, and classify images into predefined categories. The application already maintains a structured product catalog in Cloud SQL, and the development team wants to minimize operational overhead by using a managed, pre-trained AI service rather than developing and maintaining custom machine learning models. What should you recommend to implement the image-processing functionality?",
+    "options": [
+      "Use Video Intelligence API to analyze uploaded images and extract object metadata from individual frames.",
+      "Deploy a Gemini model on Vertex AI and develop custom prompts to identify objects, extract text, and classify every uploaded image.",
+      "Use Speech-to-Text API to extract information from image metadata and convert it into structured product descriptions.",
+      "Use Cloud Vision API to perform image labeling, object detection, OCR, and other supported image analysis tasks."
+    ],
+    "answer": 3,
+    "explanation": "Cloud Vision API is a managed, pre-trained image analysis service built specifically for image labeling/classification, object detection, and optical character recognition (OCR) without training or maintaining custom models."
+  }
+];
+    const LETTERS = ["A", "B", "C", "D"];
+    let userSelections = {};
+    let revealedInline = {};
+    let showExplanationsInAnswerTab = true;
+
+    function switchTab(tabName) {
+      const isQ = tabName === "questions";
+      document.getElementById("tabBtnQuestions").classList.toggle("active", isQ);
+      document.getElementById("tabBtnQuestions").setAttribute("aria-selected", String(isQ));
+      document.getElementById("tabBtnAnswers").classList.toggle("active", !isQ);
+      document.getElementById("tabBtnAnswers").setAttribute("aria-selected", String(!isQ));
+
+      document.getElementById("panelQuestions").classList.toggle("active", isQ);
+      document.getElementById("panelAnswers").classList.toggle("active", !isQ);
+      document.getElementById("toggleAllExplanationsBtn").style.display = isQ ? "none" : "inline-block";
+    }
+
+    function getFilteredQuestions() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const caseFilter = document.getElementById("caseStudyFilter").value;
+
+      return QUESTIONS.filter((q) => {
+        if (caseFilter === "STANDALONE" && q.case_study !== null) return false;
+        if (caseFilter !== "ALL" && caseFilter !== "STANDALONE" && q.case_study !== caseFilter) return false;
+
+        if (!query) return true;
+        const searchable = [
+          `question ${q.id}`,
+          String(q.id),
+          q.case_study || "",
+          q.question,
+          ...q.options,
+          q.explanation
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query);
+      });
+    }
+
+    function selectOption(qId, optIdx) {
+      userSelections[qId] = optIdx;
+      updateScoreSummary();
+      renderQuestionsTab(getFilteredQuestions());
+    }
+
+    function revealInlineAnswer(qId) {
+      revealedInline[qId] = !revealedInline[qId];
+      renderQuestionsTab(getFilteredQuestions());
+    }
+
+    function resetSelections() {
+      userSelections = {};
+      revealedInline = {};
+      updateScoreSummary();
+      renderAll();
+    }
+
+    function toggleAllExplanations() {
+      showExplanationsInAnswerTab = !showExplanationsInAnswerTab;
+      document.getElementById("toggleAllExplanationsBtn").textContent =
+        showExplanationsInAnswerTab ? "Hide All Explanations" : "Show All Explanations";
+      renderAnswersTab(getFilteredQuestions());
+    }
+
+    function updateScoreSummary() {
+      const attempted = Object.keys(userSelections).length;
+      let correct = 0;
+      for (const [qIdStr, chosen] of Object.entries(userSelections)) {
+        const q = QUESTIONS.find((item) => item.id === Number(qIdStr));
+        if (q && q.answer === chosen) correct++;
+      }
+      document.getElementById("scoreSummary").textContent =
+        `Attempted: ${attempted} / ${QUESTIONS.length} • Correct: ${correct}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQuestionsTab(filtered) {
+      const container = document.getElementById("panelQuestions");
+      document.getElementById("countQuestions").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No questions match your current search or filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const chosen = userSelections[q.id];
+        const isRevealed = Boolean(revealedInline[q.id]);
+        const caseBadge = q.case_study
+          ? `<span class="case-badge">Case Study: ${escapeHtml(q.case_study)}</span>`
+          : "";
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isSelected = chosen === idx;
+          const isCorrect = isRevealed && q.answer === idx;
+          const classes = ["option-item", "selectable"];
+          if (isSelected) classes.push("selected");
+          if (isCorrect) classes.push("correct-answer");
+
+          return `
+            <li class="${classes.join(" ")}" onclick="selectOption(${q.id}, ${idx})">
+              <span class="option-letter">${LETTERS[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </li>
+          `;
+        }).join("");
+
+        const feedbackHtml = isRevealed
+          ? `<div class="inline-feedback show">
+               <strong>Correct Answer: ${LETTERS[q.answer]}.</strong> ${escapeHtml(q.options[q.answer])}<br/>
+               <span style="display:block; margin-top:6px; color:#334155;">${escapeHtml(q.explanation)}</span>
+             </div>`
+          : "";
+
+        return `
+          <article class="q-card">
+            <div class="q-meta">
+              <span class="q-number">Question ${q.id}</span>
+              ${caseBadge}
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            <ul class="options-list">${optionsHtml}</ul>
+            <button type="button" class="btn inline-check-btn" onclick="revealInlineAnswer(${q.id})">
+              ${isRevealed ? "Hide Answer & Explanation" : "Check Answer"}
+            </button>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAnswersTab(filtered) {
+      const container = document.getElementById("panelAnswers");
+      document.getElementById("countAnswers").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No answers match your current search or filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const caseBadge = q.case_study
+          ? `<span class="case-badge">Case Study: ${escapeHtml(q.case_study)}</span>`
+          : "";
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isCorrect = q.answer === idx;
+          const classes = ["option-item"];
+          if (isCorrect) classes.push("correct-answer");
+
+          return `
+            <li class="${classes.join(" ")}">
+              <span class="option-letter">${LETTERS[idx]}</span>
+              <span>${escapeHtml(opt)}${isCorrect ? " (Correct Answer)" : ""}</span>
+            </li>
+          `;
+        }).join("");
+
+        const explanationBlock = showExplanationsInAnswerTab
+          ? `<div class="explanation-box">
+               <span class="explanation-label">Explanation</span>
+               ${escapeHtml(q.explanation)}
+             </div>`
+          : "";
+
+        return `
+          <article class="q-card">
+            <div class="q-meta">
+              <span class="q-number">Question ${q.id}</span>
+              ${caseBadge}
+            </div>
+            <p class="q-text">${escapeHtml(q.question)}</p>
+            <ul class="options-list">${optionsHtml}</ul>
+            <div class="answer-banner">
+              Correct Answer: ${LETTERS[q.answer]} — ${escapeHtml(q.options[q.answer])}
+            </div>
+            ${explanationBlock}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const filtered = getFilteredQuestions();
+      renderQuestionsTab(filtered);
+      renderAnswersTab(filtered);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
