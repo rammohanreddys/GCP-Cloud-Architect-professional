@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCP Cloud Architect Learning Portal</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--blue:#2563eb;--blue2:#dbeafe;--green:#15803d;--shadow:0 8px 28px rgba(15,23,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a56,#1d4ed8);color:white;padding:34px max(22px,calc((100% - 1180px)/2)) 30px}
+header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.15;margin:9px 0}
+header p{max-width:760px;color:#dbeafe;margin:10px 0 0}
+main{max-width:1180px;margin:24px auto;padding:0 20px 50px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat,.toolbar,.category,.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.stat{padding:16px 18px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.progress-track{height:8px;background:#e9eef7;border-radius:99px;overflow:hidden;margin-top:10px}.progress-fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.toolbar{padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font:inherit;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #dbeafe}
+button,.filter{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover,.filter:hover{border-color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.category{margin-bottom:13px;overflow:hidden}
+.cat-head{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:0;padding:17px 18px;background:white}
+.cat-head:hover{background:#f8fbff}.cat-icon{width:38px;height:38px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;font-size:19px}
+.cat-title{font-weight:750;font-size:16px;flex:1}.cat-meta{font-size:12px;color:var(--muted)}.chev{color:var(--muted);font-size:18px}
+.cat-body{padding:0 18px 17px;border-top:1px solid var(--line)}
+.cat-desc{font-size:13px;color:var(--muted);margin:13px 0 9px}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.topic{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px}
+.topic input{margin:4px 0 0;accent-color:var(--green);flex:0 0 auto}.topic.done span{text-decoration:line-through;color:#8994a5}
+aside{position:sticky;top:16px}.sidebox{padding:17px;margin-bottom:13px}.sidebox h3{font-size:14px;margin:0 0 10px}.sidebox p{font-size:13px;color:var(--muted);margin:5px 0}
+.level{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#eef2ff;color:#3730a3;margin:2px 4px 2px 0}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:13px;font-size:12px;color:#1e40af}
+.empty{padding:25px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding:0 12px 35px}.stats{gap:8px}.stat{padding:12px}.topic-list{grid-template-columns:1fr}.cat-head{padding:13px}.cat-meta{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Professional Cloud Architect · Study workspace</div>
+  <h1>Google Cloud Learning Portal</h1>
+  <p>A consolidated, searchable roadmap for designing, securing, operating, and modernizing enterprise workloads on Google Cloud.</p>
+</header>
+<main>
+  <section class="stats" aria-label="Learning progress">
+    <div class="stat"><strong id="totalTopics">0</strong><span>TOTAL TOPICS</span></div>
+    <div class="stat"><strong id="completedTopics">0</strong><span>COMPLETED</span></div>
+    <div class="stat"><strong id="remainingTopics">0</strong><span>REMAINING</span></div>
+    <div class="stat"><strong id="progressPercent">0%</strong><span>OVERALL PROGRESS</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+  </section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search services or concepts (e.g. Shared VPC, Spanner, RAG)…" aria-label="Search topics">
+    <button class="filter" id="allBtn">All topics</button>
+    <button class="filter" id="pendingBtn">Remaining</button>
+    <button class="filter" id="doneBtn">Completed</button>
+    <button class="primary" id="expandBtn">Expand all</button>
+    <button id="resetBtn" title="Clear saved completion progress">Reset progress</button>
+  </section>
+
+  <div class="layout">
+    <section id="curriculum" aria-label="Curriculum"></section>
+    <aside>
+      <div class="sidebox">
+        <h3>Suggested learning order</h3>
+        <span class="level">Foundation</span><p>Cloud fundamentals, resource hierarchy, networking, IAM, core compute and storage.</p>
+        <span class="level">Practitioner</span><p>GKE, serverless, databases, observability, CI/CD, Terraform and data services.</p>
+        <span class="level">Architect</span><p>Resilience, security architecture, migration, governance, FinOps and global design.</p>
+        <span class="level">Advanced</span><p>Platform engineering, multi-cluster operations, AI/ML platforms and complex system design.</p>
+      </div>
+      <div class="sidebox">
+        <h3>How to use this portal</h3>
+        <p>1. Expand a subject area.</p><p>2. Search for a service or concept.</p><p>3. Tick topics as you study them.</p><p>4. Your progress is saved in this browser.</p>
+      </div>
+      <div class="note"><b>Deduplication note</b><br>Repeated concepts such as Blue-Green/Canary deployments, Cloud CDN, IAM, disaster recovery, BigQuery optimization, and GitOps are listed once in their primary subject area. Related advanced practices are grouped with the core concept.</div>
+    </aside>
+  </div>
+  <footer>GCP Cloud Architect Learning Portal · Progress is stored locally in this browser using localStorage.</footer>
+</main>
+<script>
+const curriculum = [
+{title:"Networking",icon:"🌐",desc:"Design secure, scalable hybrid, private, and global network architectures.",topics:[
+"VPC networks, subnets, routes, custom mode and Shared VPC",
+"VPC Peering, transitive-routing limitations and network design",
+"Cloud VPN: HA VPN, tunnels and hybrid connectivity",
+"Dedicated Interconnect and Partner Interconnect",
+"Cloud Router, BGP routing and route advertisement",
+"Cloud NAT and outbound internet access for private workloads",
+"Network Connectivity Center (NCC), hubs and spoke topologies",
+"Private Service Connect, Private Google Access and private service access",
+"Serverless VPC Access and Serverless Network Endpoint Groups (NEGs)",
+"Internal and external Application Load Balancers; global and regional load balancing",
+"Cloud CDN, caching, cache invalidation and edge delivery",
+"Cloud DNS, DNS policies, forwarding and peering zones",
+"Firewall rules, hierarchical firewall policies and network segmentation",
+"Network Intelligence Center, connectivity tests and network observability"
+]},
+{title:"Compute & Application Modernization",icon:"⚙️",desc:"Choose compute platforms and modernize applications with reliable deployment patterns.",topics:[
+"Compute Engine: machine families, custom machine types and VM lifecycle",
+"Managed Instance Groups (MIGs), regional MIGs, autoscaling and autohealing",
+"Spot VMs, reservations, rightsizing and Committed Use Discounts (CUDs)",
+"GKE Standard and GKE Autopilot; cluster architecture and node pools",
+"Multi-zone and regional GKE clusters; fleet and multi-cluster concepts",
+"Kubernetes workloads, Services, ingress and Gateway API",
+"HPA, Cluster Autoscaler, readiness and liveness probes",
+"GKE security, sandboxing, service mesh and Anthos Service Mesh",
+"Cloud Run services, jobs, functions and scale-to-zero",
+"Cloud Functions / Cloud Run functions and event-driven execution",
+"App Engine environments, scaling and traffic management",
+"Traffic splitting, rolling updates, Blue-Green and Canary deployments",
+"Strangler Fig pattern and incremental application modernization",
+"Containerization, microservices, API gateways and service-to-service communication"
+]},
+{title:"IAM, Security & Governance",icon:"🔐",desc:"Establish identity-first security, least privilege, policy controls and data protection.",topics:[
+"IAM principals, predefined roles, custom roles and least privilege",
+"IAM Conditions, conditional bindings and resource-level access",
+"Google Groups for scalable access management",
+"Resource hierarchy: Organization, folders, projects and billing accounts",
+"Organization Policy constraints, custom constraints and policy inheritance",
+"Service accounts, keyless authentication and service account impersonation",
+"Workload Identity for GKE and Workload Identity Federation",
+"Privileged Access Manager (PAM), just-in-time privileged access",
+"Identity-Aware Proxy (IAP), BeyondCorp Enterprise and Context-Aware Access",
+"Chrome Enterprise Premium and device-aware access controls",
+"Zero-trust architecture and identity-aware service access",
+"VPC Service Controls, service perimeters and data exfiltration controls",
+"Cloud Armor: WAF, DDoS protection and OWASP protections",
+"Cloud Audit Logs, audit log sinks and security investigations",
+"Cloud KMS, Google-managed keys, CMEK and CSEK",
+"Cloud HSM, key rotation, cryptographic boundaries and separation of duties",
+"Secret Manager, secret rotation and secret access controls",
+"Public Access Prevention and secure Cloud Storage access",
+"Sensitive Data Protection: discovery, classification, masking and de-identification",
+"Security Command Center, threat detection and security posture management",
+"Software supply-chain security, image scanning, binary authorization and artifact attestations",
+"Assured Workloads, compliance boundaries and data residency controls",
+"Security architecture for PCI DSS and regulated workloads"
+]},
+{title:"Storage & Databases",icon:"🗄️",desc:"Select data stores based on consistency, scale, access patterns, availability and cost.",topics:[
+"Cloud Storage classes: Standard, Nearline, Coldline and Archive",
+"Cloud Storage lifecycle rules, versioning, retention policies and Bucket Lock",
+"Cloud Storage location types, multi-region design and data transfer",
+"Persistent Disk, Hyperdisk and block storage performance",
+"Filestore and managed file storage",
+"Cloud SQL for PostgreSQL and MySQL; HA, failover and read replicas",
+"Cloud SQL backups, point-in-time recovery (PITR) and maintenance",
+"AlloyDB architecture, performance and high availability",
+"Cloud Spanner: horizontal scale, strong consistency and multi-region configuration",
+"Bigtable: schema design, row keys, access patterns and replication",
+"Firestore data model, indexes and real-time application patterns",
+"Memorystore for Redis: caching, sessions and in-memory data",
+"Database selection: relational, globally distributed, wide-column and document databases",
+"Database Migration Service (DMS), CDC and zero-downtime database migrations",
+"Database schema evolution, expand-contract and data backfill patterns"
+]},
+{title:"Analytics, Data Engineering & Messaging",icon:"📊",desc:"Build event-driven, streaming, batch, analytical and orchestration platforms.",topics:[
+"Pub/Sub topics, subscriptions, ordering, retries and dead-letter topics",
+"Event-driven and decoupled architectures; asynchronous versus synchronous patterns",
+"Eventarc, Cloud Tasks and Cloud Workflows for event routing and orchestration",
+"Dataflow with Apache Beam: batch, streaming, windows and autoscaling",
+"Dataproc and Dataproc Serverless for Spark and Hadoop workloads",
+"Datastream for change data capture (CDC)",
+"Cloud Composer and managed workflow orchestration",
+"BigQuery architecture, datasets, storage and query execution",
+"BigQuery partitioning, clustering, materialized views and BI Engine",
+"BigQuery authorized views, row-level security and policy tags",
+"BigQuery cost optimization, reservations, query plans and billing controls",
+"BigQuery Analytics Hub and data sharing",
+"Dataform, SQL transformations, dependencies and data quality",
+"Storage Transfer Service and large-scale data ingestion",
+"Data lake, data warehouse and lakehouse architecture patterns"
+]},
+{title:"Observability, SRE & Reliability",icon:"📈",desc:"Operate services against measurable reliability objectives and recovery requirements.",topics:[
+"Cloud Monitoring, metrics scopes, dashboards and alerting policies",
+"Cloud Logging, centralized logging, log routing and sinks",
+"Cloud Trace, Cloud Profiler and Error Reporting",
+"OpenTelemetry instrumentation and distributed tracing",
+"Cloud Assist Investigation and operational troubleshooting",
+"SLI, SLO and SLA design; service-level indicators and objectives",
+"Error budgets, burn-rate alerts and SLO-based alerting",
+"MTTR, incident response, blameless postmortems and continuous improvement",
+"High availability: zonal versus multi-zone architecture",
+"Disaster recovery: regional and multi-region architecture",
+"RTO, RPO, backup and restore strategy",
+"Backup and DR Service, backup policies and recovery testing",
+"DR patterns: backup-only, pilot light, warm standby, active-passive and active-active",
+"Chaos engineering, fault injection and resilience testing",
+"Capacity planning, load testing, graceful degradation and autoscaling"
+]},
+{title:"CI/CD, Infrastructure as Code & Platform Engineering",icon:"🚀",desc:"Automate infrastructure and delivery with repeatable, governed release processes.",topics:[
+"Cloud Build, build triggers and pipeline design",
+"Artifact Registry, container repositories and Artifact Analysis",
+"Cloud Deploy, delivery pipelines, targets and release promotion",
+"Deployment strategies: rolling, Blue-Green, Canary and progressive delivery",
+"Automated rollback, approval gates and deployment verification",
+"Terraform fundamentals, providers, state, remote backends and locking",
+"Reusable Terraform modules, workspaces and environment promotion",
+"Infrastructure as Code reviews, drift detection and prevention",
+"GitOps workflows, Config Sync, Kustomize and Policy Controller",
+"Multi-cluster GKE fleet management and configuration governance",
+"Policy as code, OPA/Gatekeeper and policy validation",
+"Architecture repositories, reference architectures and design review processes",
+"Platform Engineering and Internal Developer Platforms (IDPs)",
+"Project Factory, golden paths, self-service provisioning and developer portals"
+]},
+{title:"Migration, Hybrid & Enterprise Architecture",icon:"🔄",desc:"Assess, prioritize and execute enterprise migrations while establishing a secure landing zone.",topics:[
+"Migration Center and infrastructure discovery and assessment",
+"Migrate to Virtual Machines and VM migration planning",
+"Database Migration Service and Datastream-based database migration",
+"Google Cloud VMware Engine and hybrid VMware migration",
+"Migration 6Rs: Rehost, Replatform, Refactor, Repurchase, Retire and Retain",
+"Migration phases: discovery, assessment, prioritization, foundation, migration and optimization",
+"Landing zone design: organization hierarchy, IAM, networking, logging and security",
+"Hybrid and multi-cloud architecture patterns",
+"Strangler Fig modernization and phased workload transition",
+"Data migration, transfer planning, validation and cutover",
+"Enterprise architecture governance and architecture decision records"
+]},
+{title:"FinOps & Cost Optimization",icon:"💰",desc:"Make cloud costs visible, attributable and continuously optimized.",topics:[
+"CapEx versus OpEx and cloud financial management",
+"Cloud Billing accounts, budgets, alerts and cost controls",
+"Billing export to BigQuery and cost dashboards",
+"Labels, tags, cost allocation and chargeback/showback",
+"FinOps lifecycle: Inform, Optimize and Operate",
+"Compute rightsizing, Spot VMs, reservations and CUD optimization",
+"Storage lifecycle optimization and data access cost controls",
+"BigQuery cost governance, query optimization and reservations",
+"Cost anomaly detection, recommender insights and automated remediation",
+"Governance guardrails for expensive resources and regional usage"
+]},
+{title:"AI, Machine Learning & Generative AI",icon:"🤖",desc:"Design managed AI, ML, generative AI and retrieval-augmented enterprise applications.",topics:[
+"Vertex AI platform, workbench and Model Garden",
+"Vertex AI training, endpoints, model registry and model evaluation",
+"Vertex AI Pipelines, MLOps and model lifecycle automation",
+"AI Hypercomputer, GPU and TPU infrastructure",
+"Gemini models and enterprise generative AI use cases",
+"Gemini Enterprise and Gemini Enterprise Agent Platform",
+"Agent Builder, Agent Engine and enterprise agents",
+"Retrieval-Augmented Generation (RAG), embeddings and vector search",
+"Enterprise search, grounding, data connectors and access-aware retrieval",
+"Managed foundation models versus custom models and fine-tuning",
+"Model Armor, prompt-injection defense and responsible AI controls",
+"NotebookLM and knowledge-grounded productivity workflows",
+"Dialogflow CX and conversational AI",
+"Cloud Vision API, Document AI and Video Intelligence",
+"AI data pipelines, feature engineering and model serving architecture"
+]},
+{title:"Advanced Architecture & Emerging Patterns",icon:"🧠",desc:"Apply cross-domain design to complex, global, high-scale and specialized workloads.",topics:[
+"Global application architecture: global load balancing, CDN and regional backends",
+"Real-time collaboration systems, concurrency and conflict resolution",
+"High-scale e-commerce architecture and traffic-spike readiness",
+"Real-time recommendation systems and low-latency serving",
+"Streaming analytics at high event throughput",
+"Autonomous vehicle and large-scale sensor data platforms",
+"Online gaming workloads, Agones and dedicated game server fleets",
+"Content moderation pipelines and human-in-the-loop review",
+"Cryptomining detection, threat response and cost-abuse prevention",
+"Data sovereignty, residency and location-based policy enforcement",
+"Multi-region consistency, replication and global failover trade-offs",
+"Emerging platform capabilities: Cloud WAN, Hyperdisk and accelerator-based compute"
+]}
+];
+
+const progressKey = "gcpArchitectPortalProgressV1";
+let completed = new Set(JSON.parse(localStorage.getItem(progressKey) || "[]"));
+let filterMode = "all";
+let expanded = new Set();
+
+const total = () => curriculum.reduce((n,c)=>n+c.topics.length,0);
+function save(){localStorage.setItem(progressKey,JSON.stringify([...completed]));}
+function updateStats(){
+ const t=total(), d=completed.size, pct=t?Math.round(d/t*100):0;
+ document.getElementById("totalTopics").textContent=t;
+ document.getElementById("completedTopics").textContent=d;
+ document.getElementById("remainingTopics").textContent=t-d;
+ document.getElementById("progressPercent").textContent=pct+"%";
+ document.getElementById("progressFill").style.width=pct+"%";
+}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const root=document.getElementById("curriculum"); root.innerHTML="";
+ let visible=0;
+ curriculum.forEach((cat,ci)=>{
+   const matches=cat.topics.map((topic,ti)=>({topic,ti})).filter(x=>{
+     const isDone=completed.has(ci+"-"+x.ti);
+     return (!q || (x.topic+" "+cat.title).toLowerCase().includes(q)) &&
+       (filterMode==="all" || (filterMode==="done"&&isDone) || (filterMode==="pending"&&!isDone));
+   });
+   if(!matches.length)return;
+   visible+=matches.length;
+   const open=expanded.has(ci)||!!q;
+   const section=document.createElement("article");section.className="category";
+   const head=document.createElement("button");head.className="cat-head";
+   head.innerHTML=`<span class="cat-icon">${cat.icon}</span><span class="cat-title">${cat.title}</span><span class="cat-meta">${matches.length} topic${matches.length===1?"":"s"}</span><span class="chev">${open?"−":"+"}</span>`;
+   head.addEventListener("click",()=>{if(expanded.has(ci))expanded.delete(ci);else expanded.add(ci);render();});
+   section.appendChild(head);
+   if(open){
+     const body=document.createElement("div");body.className="cat-body";
+     const desc=document.createElement("p");desc.className="cat-desc";desc.textContent=cat.desc;body.appendChild(desc);
+     const list=document.createElement("div");list.className="topic-list";
+     matches.forEach(({topic,ti})=>{
+       const key=ci+"-"+ti, label=document.createElement("label");label.className="topic"+(completed.has(key)?" done":"");
+       const cb=document.createElement("input");cb.type="checkbox";cb.checked=completed.has(key);cb.addEventListener("change",()=>{
+         cb.checked?completed.add(key):completed.delete(key);save();updateStats();render();
+       });
+       const span=document.createElement("span");span.textContent=topic;label.append(cb,span);list.appendChild(label);
+     });
+     body.appendChild(list);section.appendChild(body);
+   }
+   root.appendChild(section);
+ });
+ if(!visible){const e=document.createElement("div");e.className="empty";e.textContent="No matching topics. Try another search or filter.";root.appendChild(e);}
+ updateStats();
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("allBtn").onclick=()=>{filterMode="all";render()};
+document.getElementById("pendingBtn").onclick=()=>{filterMode="pending";render()};
+document.getElementById("doneBtn").onclick=()=>{filterMode="done";render()};
+document.getElementById("expandBtn").onclick=()=>{expanded=new Set(curriculum.map((_,i)=>i));render()};
+document.getElementById("resetBtn").onclick=()=>{
+ if(confirm("Clear all saved completion progress?")){completed.clear();save();render();}
+};
+render();
+</script>
+</body>
+</html>
